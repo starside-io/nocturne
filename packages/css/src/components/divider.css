@@ -1,0 +1,36 @@
+/**
+ * Divider
+ * Plain hairline rule, or a labelled rule with centred mono text.
+ * <hr class="noct-divider" />
+ * <div class="noct-divider-labelled"><span>section</span></div>
+ */
+
+.noct-divider {
+  margin: var(--noct-space-6) 0;
+  border: 0;
+  border-top: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-divider-labelled {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-3);
+  margin: var(--noct-space-8) 0;
+}
+
+.noct-divider-labelled::before,
+.noct-divider-labelled::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--noct-border);
+}
+
+.noct-divider-labelled > span {
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-logo);
+  color: var(--noct-text-muted);
+}

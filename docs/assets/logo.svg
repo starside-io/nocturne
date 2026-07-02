@@ -1,0 +1,20 @@
+<svg width="320" height="64" viewBox="0 0 320 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nocturne">
+  <defs>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="320" height="64" fill="#07070b" />
+  <!-- glowing accent square -->
+  <rect x="16" y="26" width="12" height="12" fill="#fcee0a" filter="url(#glow)" />
+  <!-- wordmark: Rajdhani-like weight, uppercase, wide tracking -->
+  <text x="44" y="40"
+        font-family="Rajdhani, 'Segoe UI', system-ui, sans-serif"
+        font-size="30" font-weight="700"
+        letter-spacing="9"
+        fill="#f4f4f8">NOCTURNE</text>
+</svg>

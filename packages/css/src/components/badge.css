@@ -1,0 +1,28 @@
+/**
+ * Badge
+ * Small uppercase mono tag with a toned border.
+ * <span class="noct-badge noct-badge--cyan">online</span>
+ */
+
+.noct-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 var(--noct-space-2);
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: var(--noct-elevated);
+  color: var(--noct-text-muted);
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-mono-cap);
+}
+
+.noct-badge--yellow { color: var(--noct-primary); border-color: var(--noct-primary); }
+.noct-badge--cyan { color: var(--noct-info); border-color: var(--noct-info); }
+.noct-badge--magenta { color: var(--noct-danger); border-color: var(--noct-danger); }
+.noct-badge--green { color: var(--noct-success); border-color: var(--noct-success); }
+.noct-badge--violet { color: var(--noct-accent-violet); border-color: var(--noct-accent-violet); }
+.noct-badge--orange { color: var(--noct-accent-orange); border-color: var(--noct-accent-orange); }
+.noct-badge--dim { color: var(--noct-text-muted); border-color: var(--noct-border-strong); }

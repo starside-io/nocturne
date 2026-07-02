@@ -1,0 +1,65 @@
+/**
+ * Nocturne CSS - base layer
+ * Global element styling: root font, page background, selection, scrollbars.
+ * Opt-in, apply the `noct` class to <html> or <body>, or import globally.
+ */
+
+.noct,
+.noct * {
+  box-sizing: border-box;
+}
+
+html.noct,
+.noct-root {
+  font-size: var(--noct-font-size-root, 17px);
+}
+
+.noct-root,
+body.noct {
+  background: var(--noct-bg);
+  color: var(--noct-text);
+  font-family: var(--noct-font-sans);
+  font-feature-settings: "ss01", "ss02";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* Ambient page wash: two faint neon pools + a vertical gradient. */
+.noct-bg-wash {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(var(--noct-primary-rgb), 0.04), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(var(--noct-info-rgb), 0.03), transparent 70%),
+    linear-gradient(180deg, var(--noct-black) 0%, var(--noct-ink-900) 100%);
+  background-attachment: fixed;
+}
+
+.noct-root ::selection,
+body.noct ::selection {
+  background: var(--noct-primary);
+  color: #000;
+}
+
+.noct-root ::-webkit-scrollbar,
+body.noct ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.noct-root ::-webkit-scrollbar-track,
+body.noct ::-webkit-scrollbar-track {
+  background: var(--noct-ink-850);
+}
+.noct-root ::-webkit-scrollbar-thumb,
+body.noct ::-webkit-scrollbar-thumb {
+  background: var(--noct-ink-600);
+}
+.noct-root ::-webkit-scrollbar-thumb:hover,
+body.noct ::-webkit-scrollbar-thumb:hover {
+  background: var(--noct-primary-dim);
+}
+
+/* Consistent visible focus for keyboard users across all interactive elements. */
+.noct :focus-visible {
+  outline: 2px solid var(--noct-primary);
+  outline-offset: 2px;
+}

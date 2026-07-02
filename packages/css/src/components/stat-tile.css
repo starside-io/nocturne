@@ -1,0 +1,67 @@
+/**
+ * Stat tile
+ * Compact metric block: mono label, big display value, optional delta and icon.
+ * <div class="noct-stat noct-stat--cyan">
+ *   <div class="noct-stat__label">Uptime</div>
+ *   <div class="noct-stat__value">99.9</div>
+ *   <div class="noct-stat__delta">+0.2 vs last week</div>
+ * </div>
+ */
+
+.noct-stat {
+  position: relative;
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  background: var(--noct-surface);
+  padding: var(--noct-space-4);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner-sm)) 0,
+    100% var(--noct-clip-corner-sm),
+    100% 100%,
+    var(--noct-clip-corner-sm) 100%,
+    0 calc(100% - var(--noct-clip-corner-sm))
+  );
+}
+
+.noct-stat__icon {
+  position: absolute;
+  right: var(--noct-space-3);
+  top: var(--noct-space-3);
+  opacity: 0.4;
+  color: var(--noct-primary);
+}
+
+.noct-stat__label {
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-text-muted);
+}
+
+.noct-stat__value {
+  margin-top: var(--noct-space-2);
+  font-family: var(--noct-font-display);
+  font-size: var(--noct-text-4xl);
+  font-weight: var(--noct-weight-bold);
+  line-height: var(--noct-leading-none);
+  font-variant-numeric: tabular-nums;
+  color: var(--noct-primary);
+}
+
+.noct-stat__delta {
+  margin-top: var(--noct-space-2);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  color: var(--noct-text-dim);
+}
+
+.noct-stat--cyan .noct-stat__value,
+.noct-stat--cyan .noct-stat__icon { color: var(--noct-info); }
+.noct-stat--magenta .noct-stat__value,
+.noct-stat--magenta .noct-stat__icon { color: var(--noct-danger); }
+.noct-stat--green .noct-stat__value,
+.noct-stat--green .noct-stat__icon { color: var(--noct-success); }
+.noct-stat--violet .noct-stat__value,
+.noct-stat--violet .noct-stat__icon { color: var(--noct-accent-violet); }

@@ -1,0 +1,57 @@
+/**
+ * Tabs
+ * Underlined mono tab strip. Active tab gets a glowing yellow underline.
+ * <div class="noct-tabs">
+ *   <div class="noct-tabs__list" role="tablist">
+ *     <button class="noct-tabs__tab noct-tabs__tab--active" role="tab">Overview</button>
+ *     <button class="noct-tabs__tab" role="tab">Logs</button>
+ *   </div>
+ *   <div class="noct-tabs__panel" role="tabpanel">…</div>
+ * </div>
+ */
+
+.noct-tabs__list {
+  display: flex;
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-tabs__tab {
+  position: relative;
+  margin-bottom: -1px;
+  padding: var(--noct-space-2) var(--noct-space-4);
+  border: none;
+  background: transparent;
+  color: var(--noct-text-muted);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+  cursor: pointer;
+  transition: color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-tabs__tab:hover {
+  color: var(--noct-text);
+}
+
+.noct-tabs__tab--active,
+.noct-tabs__tab[aria-selected="true"] {
+  color: var(--noct-primary);
+}
+
+.noct-tabs__tab--active::after,
+.noct-tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--noct-primary);
+  box-shadow: 0 0 8px var(--noct-primary);
+}
+
+.noct-tabs__panel {
+  padding-top: var(--noct-space-4);
+}

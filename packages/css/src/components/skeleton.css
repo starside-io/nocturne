@@ -1,0 +1,38 @@
+/**
+ * Skeleton
+ * Loading placeholder with a scanning shimmer.
+ * <div class="noct-skeleton" style="height:1rem;width:60%"></div>
+ */
+
+.noct-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--noct-elevated);
+  border: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--noct-primary-rgb), 0.08) 50%,
+    transparent 100%
+  );
+  animation: noct-skeleton-sweep 1.4s var(--noct-ease-standard) infinite;
+}
+
+.noct-skeleton--text {
+  height: 0.75rem;
+}
+
+@keyframes noct-skeleton-sweep {
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noct-skeleton::after { animation: none; }
+}

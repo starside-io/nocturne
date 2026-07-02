@@ -1,0 +1,76 @@
+/**
+ * Top bar
+ * Sticky translucent header with a logo mark and mono nav links.
+ * <header class="noct-topbar">
+ *   <div class="noct-topbar__inner">
+ *     <a class="noct-topbar__brand"><span class="noct-dot"></span>Nocturne<span>OS</span></a>
+ *     <nav class="noct-topbar__nav">…</nav>
+ *   </div>
+ * </header>
+ */
+
+.noct-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--noct-z-sticky);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+  background: rgba(7, 7, 11, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.noct-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3rem;
+  max-width: var(--noct-content-max);
+  margin: 0 auto;
+  padding: 0 var(--noct-space-8);
+}
+
+.noct-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  font-family: var(--noct-font-display);
+  font-size: var(--noct-text-lg);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-logo);
+  color: var(--noct-text);
+  text-decoration: none;
+}
+.noct-topbar__brand > span:last-child {
+  color: var(--noct-primary);
+}
+
+.noct-topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-1);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+}
+
+.noct-topbar__link {
+  padding: 0.375rem var(--noct-space-3);
+  color: var(--noct-text-muted);
+  text-decoration: none;
+  transition: color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-topbar__link:hover,
+.noct-topbar__link[aria-current="page"] {
+  color: var(--noct-primary);
+}
+
+.noct-topbar__status {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: var(--noct-space-3);
+  padding-left: var(--noct-space-3);
+  border-left: var(--noct-border-hairline) solid var(--noct-border);
+  color: var(--noct-text-dim);
+}

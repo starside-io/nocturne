@@ -1,0 +1,108 @@
+/**
+ * Section header
+ * Display heading framed by bracket ornaments, an index tag, a pulsing dot,
+ * and a notched separator rule.
+ * <div class="noct-section-header">
+ *   <div class="noct-section-header__row">
+ *     <span class="noct-section-header__index">01</span>
+ *     <span class="noct-dot noct-dot--pulse"></span>
+ *     <h2 class="noct-section-header__title">
+ *       <span class="noct-section-header__bracket">[</span>System
+ *       <span class="noct-section-header__accent">core</span>
+ *       <span class="noct-section-header__bracket">]</span>
+ *     </h2>
+ *   </div>
+ *   <div class="noct-section-header__rule"><span>meta</span></div>
+ * </div>
+ */
+
+.noct-section-header {
+  margin-bottom: var(--noct-space-5);
+}
+
+.noct-section-header__row {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-3);
+}
+
+.noct-section-header__index {
+  display: inline-flex;
+  align-items: center;
+  height: 1.75rem;
+  padding: 0 var(--noct-space-2);
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: var(--noct-elevated);
+  font-family: var(--noct-font-mono);
+  font-size: 11px;
+  font-weight: var(--noct-weight-bold);
+  letter-spacing: var(--noct-tracking-wider);
+  font-variant-numeric: tabular-nums;
+  color: var(--noct-primary);
+}
+
+.noct-section-header__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--noct-space-2);
+  margin: 0;
+  font-family: var(--noct-font-display);
+  font-size: var(--noct-text-2xl);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  line-height: var(--noct-leading-none);
+  letter-spacing: var(--noct-tracking-tight);
+  color: var(--noct-text);
+}
+
+.noct-section-header__bracket,
+.noct-section-header__accent {
+  color: var(--noct-primary);
+}
+
+.noct-section-header__rule {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  margin-top: var(--noct-space-2);
+}
+.noct-section-header__rule::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--noct-border);
+}
+.noct-section-header__rule::after {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: var(--noct-primary);
+}
+.noct-section-header__rule > span {
+  font-family: var(--noct-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-text-dim);
+}
+
+/* tone overrides */
+.noct-section-header--cyan .noct-section-header__index,
+.noct-section-header--cyan .noct-section-header__bracket,
+.noct-section-header--cyan .noct-section-header__accent { color: var(--noct-info); }
+.noct-section-header--cyan .noct-section-header__rule::after { background: var(--noct-info); }
+
+.noct-section-header--magenta .noct-section-header__index,
+.noct-section-header--magenta .noct-section-header__bracket,
+.noct-section-header--magenta .noct-section-header__accent { color: var(--noct-danger); }
+.noct-section-header--magenta .noct-section-header__rule::after { background: var(--noct-danger); }
+
+.noct-section-header--green .noct-section-header__index,
+.noct-section-header--green .noct-section-header__bracket,
+.noct-section-header--green .noct-section-header__accent { color: var(--noct-success); }
+.noct-section-header--green .noct-section-header__rule::after { background: var(--noct-success); }
+
+.noct-section-header--violet .noct-section-header__index,
+.noct-section-header--violet .noct-section-header__bracket,
+.noct-section-header--violet .noct-section-header__accent { color: var(--noct-accent-violet); }
+.noct-section-header--violet .noct-section-header__rule::after { background: var(--noct-accent-violet); }

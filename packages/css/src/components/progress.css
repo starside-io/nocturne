@@ -1,0 +1,39 @@
+/**
+ * Progress
+ * Thin track with a glowing fill. Set width inline or via --noct-progress.
+ * <div class="noct-progress">
+ *   <div class="noct-progress__row"><span>Sync</span><span>62%</span></div>
+ *   <div class="noct-progress__track">
+ *     <div class="noct-progress__fill" style="width:62%"></div>
+ *   </div>
+ * </div>
+ */
+
+.noct-progress__row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--noct-space-1);
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+  color: var(--noct-text-muted);
+}
+
+.noct-progress__track {
+  height: 0.375rem;
+  width: 100%;
+  background: var(--noct-elevated);
+  overflow: hidden;
+}
+
+.noct-progress__fill {
+  height: 100%;
+  background: var(--noct-primary);
+  box-shadow: 0 0 12px rgba(var(--noct-primary-rgb), 0.5);
+  transition: width var(--noct-duration-slow) var(--noct-ease-standard);
+}
+
+.noct-progress--cyan .noct-progress__fill { background: var(--noct-info); box-shadow: 0 0 12px rgba(var(--noct-info-rgb), 0.5); }
+.noct-progress--magenta .noct-progress__fill { background: var(--noct-danger); box-shadow: 0 0 12px rgba(var(--noct-danger-rgb), 0.5); }
+.noct-progress--green .noct-progress__fill { background: var(--noct-success); box-shadow: 0 0 12px rgba(var(--noct-success-rgb), 0.5); }

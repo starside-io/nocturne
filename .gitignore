@@ -1,0 +1,10 @@
+node_modules/
+dist/
+storybook-static/
+docs/storybook/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+npm-debug.log*
+pnpm-debug.log*

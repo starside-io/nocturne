@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nocturne mark">
+  <defs>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" fill="#07070b" />
+  <!-- clipped-corner frame -->
+  <path d="M8 8 H48 L56 16 V56 H24 L8 40 Z" fill="none" stroke="#3d3d52" stroke-width="1.5" />
+  <!-- glowing accent square -->
+  <rect x="24" y="24" width="16" height="16" fill="#fcee0a" filter="url(#glow)" />
+</svg>

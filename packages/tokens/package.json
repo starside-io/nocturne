@@ -1,0 +1,35 @@
+{
+  "name": "@nocturne/tokens",
+  "version": "0.1.0",
+  "description": "Design tokens for the Nocturne design system: colors, typography, spacing, radii, shadows and motion as CSS variables, SCSS, JSON and typed JS.",
+  "keywords": ["design-tokens", "design-system", "cyberpunk", "css-variables", "nocturne"],
+  "license": "Apache-2.0",
+  "author": "Mederic Burlet",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/starside-io/nocturne.git",
+    "directory": "packages/tokens"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./src/tokens.css",
+    "./scss": "./src/tokens.scss",
+    "./json": "./src/tokens.json"
+  },
+  "files": ["dist", "src"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

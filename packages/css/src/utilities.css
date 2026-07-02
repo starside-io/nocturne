@@ -1,0 +1,103 @@
+/**
+ * Nocturne CSS - utilities layer
+ * The signature texture and shape effects, plus a handful of type helpers.
+ * These are the primitives that give the language its Night City feel.
+ */
+
+/* ---- typography helpers ---- */
+.noct-display {
+  font-family: var(--noct-font-display);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-tight);
+  line-height: var(--noct-leading-none);
+}
+
+.noct-mono {
+  font-family: var(--noct-font-mono);
+}
+
+.noct-label {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-text-muted);
+}
+
+.noct-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- clipped corners (the core shape motif) ---- */
+.noct-clip-corner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner)) 0,
+    100% var(--noct-clip-corner),
+    100% 100%,
+    var(--noct-clip-corner) 100%,
+    0 calc(100% - var(--noct-clip-corner))
+  );
+}
+
+.noct-clip-corner-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner-sm)) 0,
+    100% var(--noct-clip-corner-sm),
+    100% 100%,
+    var(--noct-clip-corner-sm) 100%,
+    0 calc(100% - var(--noct-clip-corner-sm))
+  );
+}
+
+/* ---- textures ---- */
+.noct-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(255, 255, 255, 0.015) 2px,
+    rgba(255, 255, 255, 0.015) 3px
+  );
+}
+
+.noct-grid-lines {
+  background-image:
+    linear-gradient(rgba(var(--noct-primary-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--noct-primary-rgb), 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ---- glitch text ---- */
+.noct-text-glitch {
+  text-shadow:
+    1px 0 0 var(--noct-info),
+    -1px 0 0 var(--noct-danger);
+}
+
+/* ---- live indicator dot (pulsing) ---- */
+.noct-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--noct-primary);
+  box-shadow: 0 0 8px var(--noct-primary);
+}
+.noct-dot--pulse {
+  animation: noct-pulse 2s var(--noct-ease-standard) infinite;
+}
+.noct-dot--info { background: var(--noct-info); box-shadow: 0 0 8px var(--noct-info); }
+.noct-dot--success { background: var(--noct-success); box-shadow: 0 0 8px var(--noct-success); }
+.noct-dot--danger { background: var(--noct-danger); box-shadow: 0 0 8px var(--noct-danger); }
+
+@keyframes noct-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noct-dot--pulse { animation: none; }
+}

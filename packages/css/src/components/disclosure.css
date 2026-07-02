@@ -1,0 +1,51 @@
+/**
+ * Disclosure
+ * Native <details> styled with a rotating yellow caret.
+ * <details class="noct-disclosure">
+ *   <summary class="noct-disclosure__summary">
+ *     <span class="noct-disclosure__caret">▶</span> Advanced
+ *   </summary>
+ *   <div class="noct-disclosure__body">…</div>
+ * </details>
+ */
+
+.noct-disclosure {
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+.noct-disclosure:last-child {
+  border-bottom: 0;
+}
+
+.noct-disclosure__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-3);
+  padding: var(--noct-space-3) var(--noct-space-4);
+  list-style: none;
+  cursor: pointer;
+  transition: background var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+.noct-disclosure__summary:hover,
+.noct-disclosure__summary:focus-visible {
+  background: var(--noct-elevated);
+  outline: none;
+}
+
+.noct-disclosure__caret {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  color: var(--noct-primary);
+  transition: transform var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-disclosure[open] .noct-disclosure__caret {
+  transform: rotate(90deg);
+}
+
+.noct-disclosure__body {
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-top: var(--noct-border-hairline) solid var(--noct-border);
+  background: rgba(7, 7, 11, 0.4);
+}

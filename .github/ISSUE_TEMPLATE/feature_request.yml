@@ -1,0 +1,32 @@
+name: Feature or component request
+description: Propose a new component, token, or guideline.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New component
+        - New token
+        - New guideline / doc
+        - Change to existing
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What you want and the use case it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: brand-fit
+    attributes:
+      label: Brand fit
+      description: How does it fit the Nocturne language (dark, sharp, one accent, mono labels)? See docs/brand/branding-guidelines.md.
+  - type: textarea
+    id: prior-art
+    attributes:
+      label: Prior art
+      description: Links or examples from other systems, if any.

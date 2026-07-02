@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in the design system is broken or wrong.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@nocturne/tokens"
+        - "@nocturne/css"
+        - "@nocturne/react"
+        - doc site / Storybook
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw versus what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Minimal steps or a code snippet (HTML or React).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "browser / framework / node version"

@@ -1,0 +1,49 @@
+{
+  "name": "nocturne",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nocturne is an open-source, Cyberpunk 2077 / Night City design system: design tokens, framework-agnostic CSS, React components and brand guidelines.",
+  "keywords": ["design-system", "design-tokens", "cyberpunk", "css", "react", "ui", "nocturne"],
+  "homepage": "https://github.com/starside-io/nocturne#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/starside-io/nocturne.git"
+  },
+  "bugs": {
+    "url": "https://github.com/starside-io/nocturne/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Mederic Burlet",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" run build",
+    "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck",
+    "docs": "node ./scripts/serve-docs.mjs",
+    "docs:build": "pnpm build && pnpm build-storybook -o docs/storybook",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "devDependencies": {
+    "@nocturne/tokens": "workspace:*",
+    "@nocturne/css": "workspace:*",
+    "@nocturne/react": "workspace:*",
+    "@storybook/react": "8.6.18",
+    "@storybook/react-vite": "8.6.18",
+    "@storybook/addon-essentials": "8.6.18",
+    "storybook": "8.6.18",
+    "@vitejs/plugin-react": "^4.3.0",
+    "vite": "^5.4.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

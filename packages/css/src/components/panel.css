@@ -1,0 +1,104 @@
+/**
+ * Panel
+ * Section container with a glowing left rail, corner notches, a tinted wash,
+ * and a big display heading with a §index tag.
+ * <section class="noct-panel noct-panel--cyan">
+ *   <div class="noct-panel__head">
+ *     <span class="noct-panel__index">§01</span>
+ *     <h2 class="noct-panel__title">Uplink <span class="noct-panel__accent">status</span></h2>
+ *   </div>
+ *   <div class="noct-panel__body">…</div>
+ * </section>
+ */
+
+.noct-panel {
+  position: relative;
+  padding: var(--noct-space-5) var(--noct-space-3) var(--noct-space-5) var(--noct-space-6);
+  background:
+    linear-gradient(95deg, rgba(var(--noct-primary-rgb), 0.04) 0%, rgba(var(--noct-primary-rgb), 0.015) 25%, transparent 60%);
+}
+
+/* left rail */
+.noct-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--noct-border-rail);
+  background: var(--noct-primary);
+  box-shadow: 2px 0 12px rgba(var(--noct-primary-rgb), 0.25);
+}
+
+/* top-left corner notch */
+.noct-panel::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 1rem;
+  height: 1rem;
+  border-left: var(--noct-border-notch) solid var(--noct-primary);
+  border-top: var(--noct-border-notch) solid var(--noct-primary);
+}
+
+.noct-panel__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--noct-space-3);
+  margin-bottom: var(--noct-space-4);
+}
+
+.noct-panel__index {
+  font-family: var(--noct-font-mono);
+  font-size: 11px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-logo);
+  color: var(--noct-primary);
+}
+
+.noct-panel__title {
+  margin: 0;
+  font-family: var(--noct-font-display);
+  font-size: var(--noct-text-2xl);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  line-height: var(--noct-leading-none);
+  letter-spacing: var(--noct-tracking-tight);
+  color: var(--noct-text);
+}
+
+.noct-panel__accent {
+  margin-left: var(--noct-space-2);
+  color: var(--noct-primary);
+}
+
+.noct-panel__body {
+  color: var(--noct-text);
+}
+
+/* ---- tones: rail colour, notch colour, wash, accent text ---- */
+.noct-panel--cyan { background: linear-gradient(95deg, rgba(var(--noct-info-rgb), 0.04) 0%, rgba(var(--noct-info-rgb), 0.015) 25%, transparent 60%); }
+.noct-panel--cyan::before { background: var(--noct-info); box-shadow: 2px 0 12px rgba(var(--noct-info-rgb), 0.25); }
+.noct-panel--cyan::after { border-color: var(--noct-info); }
+.noct-panel--cyan .noct-panel__index,
+.noct-panel--cyan .noct-panel__accent { color: var(--noct-info); }
+
+.noct-panel--magenta { background: linear-gradient(95deg, rgba(var(--noct-danger-rgb), 0.04) 0%, rgba(var(--noct-danger-rgb), 0.015) 25%, transparent 60%); }
+.noct-panel--magenta::before { background: var(--noct-danger); box-shadow: 2px 0 12px rgba(var(--noct-danger-rgb), 0.25); }
+.noct-panel--magenta::after { border-color: var(--noct-danger); }
+.noct-panel--magenta .noct-panel__index,
+.noct-panel--magenta .noct-panel__accent { color: var(--noct-danger); }
+
+.noct-panel--green { background: linear-gradient(95deg, rgba(var(--noct-success-rgb), 0.04) 0%, rgba(var(--noct-success-rgb), 0.015) 25%, transparent 60%); }
+.noct-panel--green::before { background: var(--noct-success); box-shadow: 2px 0 12px rgba(var(--noct-success-rgb), 0.2); }
+.noct-panel--green::after { border-color: var(--noct-success); }
+.noct-panel--green .noct-panel__index,
+.noct-panel--green .noct-panel__accent { color: var(--noct-success); }
+
+.noct-panel--violet { background: linear-gradient(95deg, rgba(var(--noct-violet-rgb), 0.05) 0%, rgba(var(--noct-violet-rgb), 0.015) 25%, transparent 60%); }
+.noct-panel--violet::before { background: var(--noct-accent-violet); box-shadow: 2px 0 12px rgba(var(--noct-violet-rgb), 0.25); }
+.noct-panel--violet::after { border-color: var(--noct-accent-violet); }
+.noct-panel--violet .noct-panel__index,
+.noct-panel--violet .noct-panel__accent { color: var(--noct-accent-violet); }

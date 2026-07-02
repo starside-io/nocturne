@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" class="noct">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nocturne Design System</title>
+    <meta name="description" content="A Cyberpunk 2077 / Night City open-source design system: tokens, CSS and React components, brand guidelines." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- The whole design system, one file, zero build. Committed alongside the
+         doc site so GitHub Pages (served from /docs) works with no external paths. -->
+    <link rel="stylesheet" href="./nocturne.css" />
+    <style>
+      /* Doc-site chrome only. Everything else is the design system itself. */
+      body { margin: 0; }
+      .wrap { max-width: var(--noct-content-max); margin: 0 auto; padding: 0 var(--noct-space-8); }
+      .hero { padding: var(--noct-space-16) 0 var(--noct-space-12); }
+      .hero h1 {
+        font-family: var(--noct-font-display); font-weight: 700; text-transform: uppercase;
+        font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; letter-spacing: -0.02em; margin: 0;
+      }
+      .hero h1 .accent { color: var(--noct-primary); }
+      .hero p { max-width: 46ch; color: var(--noct-text-muted); font-size: var(--noct-text-md); }
+      section.block { padding: var(--noct-space-12) 0; border-top: 1px solid var(--noct-border); }
+      .grid { display: grid; gap: var(--noct-space-4); }
+      .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+      .row { display: flex; flex-wrap: wrap; gap: var(--noct-space-3); align-items: center; }
+      .swatch { border: 1px solid var(--noct-border); background: var(--noct-surface); }
+      .swatch__chip { height: 4rem; }
+      .swatch__meta { padding: var(--noct-space-3); border-top: 1px solid var(--noct-border); }
+      .swatch__name { font-family: var(--noct-font-mono); font-size: var(--noct-text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+      .swatch__val { font-family: var(--noct-font-mono); font-size: 12px; color: var(--noct-text-dim); margin-top: 2px; }
+      .type-row { display: flex; align-items: baseline; gap: var(--noct-space-4); padding: var(--noct-space-2) 0; border-bottom: 1px solid var(--noct-border); }
+      .type-row__tag { font-family: var(--noct-font-mono); font-size: 12px; color: var(--noct-text-dim); width: 5rem; flex-shrink: 0; }
+      .demo { border: 1px solid var(--noct-border); background: var(--noct-surface); padding: var(--noct-space-6); }
+      footer { border-top: 1px solid var(--noct-border); padding: var(--noct-space-8) 0; color: var(--noct-text-dim); font-family: var(--noct-font-mono); font-size: var(--noct-text-xs); }
+      a { color: var(--noct-info); }
+    </style>
+  </head>
+  <body class="noct-root noct-bg-wash noct-scanlines">
+    <!-- ===== top bar ===== -->
+    <header class="noct-topbar">
+      <div class="noct-topbar__inner">
+        <a class="noct-topbar__brand" href="#top">
+          <span class="noct-dot" aria-hidden></span><span>Nocturne</span><span>DS</span>
+        </a>
+        <nav class="noct-topbar__nav">
+          <a class="noct-topbar__link" href="#foundations">Foundations</a>
+          <a class="noct-topbar__link" href="#components">Components</a>
+          <a class="noct-topbar__link" href="./brand/branding-guidelines.md">Brand</a>
+          <a class="noct-topbar__link" href="./storybook/index.html">Storybook</a>
+          <span class="noct-topbar__status">
+            <span class="noct-dot noct-dot--success noct-dot--pulse" aria-hidden></span><span>v0.1.0</span>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <!-- ===== hero ===== -->
+      <div class="hero">
+        <div class="noct-mono" style="color: var(--noct-primary); letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; margin-bottom: 1rem;">
+          // open-source design system
+        </div>
+        <h1>Nocturne<span class="accent">.</span></h1>
+        <p>A Cyberpunk 2077 / Night City visual language. Near-black surfaces, one hot
+          neon accent, clipped corners, machine-voice type. Tokens, framework-agnostic
+          CSS and React components, all from a single source of truth.</p>
+        <div class="row" style="margin-top: 1.5rem;">
+          <a class="noct-btn noct-btn--primary" href="#components">Browse components</a>
+          <a class="noct-btn noct-btn--cyan" href="./brand/branding-guidelines.md">Brand guidelines</a>
+        </div>
+      </div>
+
+      <!-- ===== foundations ===== -->
+      <section class="block" id="foundations">
+        <div class="noct-section-header">
+          <div class="noct-section-header__row">
+            <span class="noct-section-header__index">01</span>
+            <span class="noct-dot noct-dot--pulse" aria-hidden></span>
+            <h2 class="noct-section-header__title">
+              <span class="noct-section-header__bracket">[</span><span>Found</span><span class="noct-section-header__accent">ations</span><span class="noct-section-header__bracket">]</span>
+            </h2>
+          </div>
+          <div class="noct-section-header__rule"><span>tokens</span></div>
+        </div>
+
+        <h3 class="noct-label" style="margin: var(--noct-space-6) 0 var(--noct-space-3);">Neutrals</h3>
+        <div class="grid grid-4">
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-bg)"></div><div class="swatch__meta"><div class="swatch__name">bg</div><div class="swatch__val">#07070b</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-surface)"></div><div class="swatch__meta"><div class="swatch__name">surface</div><div class="swatch__val">#10101a</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-elevated)"></div><div class="swatch__meta"><div class="swatch__name">elevated</div><div class="swatch__val">#2a2a3d</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-border)"></div><div class="swatch__meta"><div class="swatch__name">border</div><div class="swatch__val">#3d3d52</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-text)"></div><div class="swatch__meta"><div class="swatch__name">text</div><div class="swatch__val">#f4f4f8</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-text-muted)"></div><div class="swatch__meta"><div class="swatch__name">text-muted</div><div class="swatch__val">#c4c4d4</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-text-dim)"></div><div class="swatch__meta"><div class="swatch__name">text-dim</div><div class="swatch__val">#8a8aa0</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-border-strong)"></div><div class="swatch__meta"><div class="swatch__name">border-strong</div><div class="swatch__val">#5a5a78</div></div></div>
+        </div>
+
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Accents</h3>
+        <div class="grid grid-4">
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-primary)"></div><div class="swatch__meta"><div class="swatch__name">primary</div><div class="swatch__val">#fcee0a</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-info)"></div><div class="swatch__meta"><div class="swatch__name">info</div><div class="swatch__val">#00f0ff</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-danger)"></div><div class="swatch__meta"><div class="swatch__name">danger</div><div class="swatch__val">#ff003c</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-success)"></div><div class="swatch__meta"><div class="swatch__name">success</div><div class="swatch__val">#00ff9d</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-accent-violet)"></div><div class="swatch__meta"><div class="swatch__name">violet</div><div class="swatch__val">#7a3cff</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-accent-pink)"></div><div class="swatch__meta"><div class="swatch__name">pink</div><div class="swatch__val">#ff2e88</div></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--noct-accent-orange)"></div><div class="swatch__meta"><div class="swatch__name">orange</div><div class="swatch__val">#ff8a00</div></div></div>
+        </div>
+
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Typography</h3>
+        <div class="demo">
+          <div class="type-row"><span class="type-row__tag">display 4xl</span><span class="noct-display" style="font-size: var(--noct-text-4xl);">Night City</span></div>
+          <div class="type-row"><span class="type-row__tag">display 2xl</span><span class="noct-display" style="font-size: var(--noct-text-2xl);">Jack into the net</span></div>
+          <div class="type-row"><span class="type-row__tag">body</span><span style="font-family: var(--noct-font-sans); font-size: var(--noct-text-md);">Rajdhani for headings and UI. The quick brown fox.</span></div>
+          <div class="type-row"><span class="type-row__tag">mono label</span><span class="noct-label">System / status / metadata</span></div>
+          <div class="type-row" style="border-bottom: 0;"><span class="type-row__tag">glitch</span><span class="noct-display noct-text-glitch" style="font-size: var(--noct-text-xl);">Signal lost</span></div>
+        </div>
+
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Shape &amp; effects</h3>
+        <div class="row">
+          <div class="noct-clip-corner" style="background: var(--noct-surface); border: 1px solid var(--noct-border-strong); padding: var(--noct-space-6);">clip-corner</div>
+          <div class="noct-clip-corner-sm" style="background: var(--noct-surface); border: 1px solid var(--noct-border-strong); padding: var(--noct-space-6);">clip-corner-sm</div>
+          <div class="noct-grid-lines" style="border: 1px solid var(--noct-border); padding: var(--noct-space-8) var(--noct-space-10);">grid-lines</div>
+        </div>
+      </section>
+
+      <!-- ===== components ===== -->
+      <section class="block" id="components">
+        <div class="noct-section-header noct-section-header--cyan">
+          <div class="noct-section-header__row">
+            <span class="noct-section-header__index">02</span>
+            <span class="noct-dot noct-dot--info noct-dot--pulse" aria-hidden></span>
+            <h2 class="noct-section-header__title">
+              <span class="noct-section-header__bracket">[</span><span>Comp</span><span class="noct-section-header__accent">onents</span><span class="noct-section-header__bracket">]</span>
+            </h2>
+          </div>
+          <div class="noct-section-header__rule"><span>css + react</span></div>
+        </div>
+
+        <!-- buttons -->
+        <h3 class="noct-label" style="margin: var(--noct-space-6) 0 var(--noct-space-3);">Buttons</h3>
+        <div class="demo row">
+          <button class="noct-btn noct-btn--primary">Primary</button>
+          <button class="noct-btn noct-btn--secondary">Secondary</button>
+          <button class="noct-btn noct-btn--ghost">Ghost</button>
+          <button class="noct-btn noct-btn--danger">Danger</button>
+          <button class="noct-btn noct-btn--cyan">Cyan</button>
+          <button class="noct-btn noct-btn--primary" disabled>Disabled</button>
+          <button class="noct-btn noct-btn--secondary noct-btn--sm">Small</button>
+          <button class="noct-btn noct-btn--secondary noct-btn--lg">Large</button>
+        </div>
+
+        <!-- badges -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Badges</h3>
+        <div class="demo row">
+          <span class="noct-badge noct-badge--yellow">yellow</span>
+          <span class="noct-badge noct-badge--cyan">online</span>
+          <span class="noct-badge noct-badge--magenta">error</span>
+          <span class="noct-badge noct-badge--green">ready</span>
+          <span class="noct-badge noct-badge--violet">beta</span>
+          <span class="noct-badge noct-badge--orange">pending</span>
+          <span class="noct-badge noct-badge--dim">dim</span>
+        </div>
+
+        <!-- cards + stats -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Cards &amp; stat tiles</h3>
+        <div class="grid grid-3">
+          <div class="noct-card noct-card--yellow">
+            <div class="noct-card__header"><h3 class="noct-card__title">Uplink</h3><span class="noct-badge noct-badge--green">online</span></div>
+            <div class="noct-card__body">Signal locked. Throughput nominal.</div>
+          </div>
+          <div class="noct-card noct-card--cyan">
+            <div class="noct-card__header"><h3 class="noct-card__title">Netrun</h3></div>
+            <div class="noct-card__body">ICE detected on subnet 3.</div>
+          </div>
+          <div class="noct-stat noct-stat--green">
+            <div class="noct-stat__label">Uptime</div>
+            <div class="noct-stat__value noct-tabular">99.9</div>
+            <div class="noct-stat__delta">+0.2 vs last week</div>
+          </div>
+        </div>
+
+        <!-- alerts -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Alerts</h3>
+        <div class="grid grid-2">
+          <div class="noct-alert noct-alert--info"><div class="noct-alert__head"><span class="noct-alert__tag">[INFO]</span><span class="noct-alert__title">Sync complete</span></div><div class="noct-alert__body">42 sessions indexed.</div></div>
+          <div class="noct-alert noct-alert--warning"><div class="noct-alert__head"><span class="noct-alert__tag">[WARN]</span><span class="noct-alert__title">Low signal</span></div><div class="noct-alert__body">Reconnecting to relay.</div></div>
+          <div class="noct-alert noct-alert--danger"><div class="noct-alert__head"><span class="noct-alert__tag">[ERROR]</span><span class="noct-alert__title">Flatlined</span></div><div class="noct-alert__body">Index rebuild failed, timeout after 30s.</div></div>
+          <div class="noct-alert noct-alert--success"><div class="noct-alert__head"><span class="noct-alert__tag">[OK]</span><span class="noct-alert__title">Saved</span></div><div class="noct-alert__body">Config written to disk.</div></div>
+        </div>
+
+        <!-- forms -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Form controls</h3>
+        <div class="demo grid grid-2">
+          <div class="noct-field">
+            <label class="noct-field__label" for="d-handle">Handle</label>
+            <input id="d-handle" class="noct-input" placeholder="V" />
+            <div class="noct-field__hint">Your street name.</div>
+          </div>
+          <div class="noct-field">
+            <label class="noct-field__label" for="d-district">District</label>
+            <div class="noct-select">
+              <select id="d-district" class="noct-select__el">
+                <option>Watson</option><option>Westbrook</option><option>Pacifica</option>
+              </select>
+              <span class="noct-select__caret" aria-hidden>▾</span>
+            </div>
+          </div>
+          <div class="noct-field" style="grid-column: 1 / -1;">
+            <label class="noct-field__label" for="d-note">Note</label>
+            <textarea id="d-note" class="noct-textarea" placeholder="Leave a message for the fixer…"></textarea>
+          </div>
+          <label class="noct-checkbox">
+            <span class="noct-checkbox__box"><input class="noct-checkbox__input" type="checkbox" checked /><span class="noct-checkbox__tick" aria-hidden></span></span>
+            <span>Encrypt uplink</span>
+          </label>
+          <div class="noct-field">
+            <label class="noct-field__label" for="d-bad">Invalid</label>
+            <input id="d-bad" class="noct-input noct-input--invalid" value="bad value" />
+            <div class="noct-field__error">This field is required.</div>
+          </div>
+        </div>
+
+        <!-- tabs -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Tabs</h3>
+        <div class="demo">
+          <div class="noct-tabs">
+            <div class="noct-tabs__list" role="tablist">
+              <button class="noct-tabs__tab noct-tabs__tab--active" role="tab">Overview</button>
+              <button class="noct-tabs__tab" role="tab">Logs</button>
+              <button class="noct-tabs__tab" role="tab">Config</button>
+            </div>
+            <div class="noct-tabs__panel" role="tabpanel">Overview content.</div>
+          </div>
+        </div>
+
+        <!-- progress + skeleton -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Progress &amp; skeleton</h3>
+        <div class="demo grid grid-2">
+          <div>
+            <div class="noct-progress" style="margin-bottom: 1rem;"><div class="noct-progress__row"><span>Sync</span><span class="noct-tabular">62%</span></div><div class="noct-progress__track"><div class="noct-progress__fill" style="width:62%"></div></div></div>
+            <div class="noct-progress noct-progress--cyan"><div class="noct-progress__row"><span>Upload</span><span class="noct-tabular">88%</span></div><div class="noct-progress__track"><div class="noct-progress__fill" style="width:88%"></div></div></div>
+          </div>
+          <div class="grid" style="gap: var(--noct-space-2);">
+            <div class="noct-skeleton" style="height: 1.5rem; width: 70%;"></div>
+            <div class="noct-skeleton" style="height: 1rem; width: 100%;"></div>
+            <div class="noct-skeleton" style="height: 1rem; width: 40%;"></div>
+          </div>
+        </div>
+
+        <!-- task chip + disclosure -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Task chips &amp; disclosure</h3>
+        <div class="grid grid-2">
+          <div class="grid" style="gap: var(--noct-space-2);">
+            <div class="noct-task"><div class="noct-task__meta"><span class="noct-task__kind">TASK</span><span class="noct-task__id">t-4821</span><span class="noct-task__status noct-task__status--running">running</span></div><div class="noct-task__desc">Rebuilding search index…</div></div>
+            <div class="noct-task"><div class="noct-task__meta"><span class="noct-task__kind">TASK</span><span class="noct-task__id">t-4820</span><span class="noct-task__status noct-task__status--completed">completed</span></div><div class="noct-task__desc">Synced 42 sessions.</div></div>
+          </div>
+          <div style="border: 1px solid var(--noct-border); background: var(--noct-surface);">
+            <details class="noct-disclosure" open>
+              <summary class="noct-disclosure__summary"><span class="noct-disclosure__caret" aria-hidden>▶</span><span class="noct-label" style="letter-spacing:0.1em;">Advanced</span></summary>
+              <div class="noct-disclosure__body">Hidden configuration lives here.</div>
+            </details>
+            <details class="noct-disclosure">
+              <summary class="noct-disclosure__summary"><span class="noct-disclosure__caret" aria-hidden>▶</span><span class="noct-label" style="letter-spacing:0.1em;">Danger zone</span></summary>
+              <div class="noct-disclosure__body">Irreversible operations.</div>
+            </details>
+          </div>
+        </div>
+
+        <!-- panel -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Panel</h3>
+        <section class="noct-panel noct-panel--violet">
+          <div class="noct-panel__head" style="justify-content: space-between;">
+            <div style="display:flex; align-items:baseline; gap:0.75rem;">
+              <span class="noct-panel__index">§03</span>
+              <h2 class="noct-panel__title">System <span class="noct-panel__accent">core</span></h2>
+            </div>
+            <span class="noct-badge noct-badge--violet">v0.1</span>
+          </div>
+          <div class="noct-panel__body">A panel frames a major section with a glowing rail, a corner notch and a tinted wash.</div>
+        </section>
+
+        <div class="noct-divider-labelled" style="margin-top: var(--noct-space-10);"><span>end of feed</span></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Nocturne Design System · v0.1.0 · Apache-2.0 ·
+        <a href="./brand/branding-guidelines.md">Brand</a> ·
+        <a href="./brand/accessibility.md">Accessibility</a> ·
+        <a href="https://github.com/starside-io/nocturne">GitHub</a>
+      </div>
+    </footer>
+
+    <script>
+      // Minimal tab interactivity for the static demo.
+      document.querySelectorAll(".noct-tabs__list").forEach((list) => {
+        const tabs = [...list.querySelectorAll(".noct-tabs__tab")];
+        const panel = list.parentElement.querySelector(".noct-tabs__panel");
+        const bodies = ["Overview content.", "Streaming logs…", "Config editor."];
+        tabs.forEach((tab, i) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((t) => { t.classList.remove("noct-tabs__tab--active"); t.setAttribute("aria-selected", "false"); });
+            tab.classList.add("noct-tabs__tab--active");
+            tab.setAttribute("aria-selected", "true");
+            if (panel) panel.textContent = bodies[i] ?? "";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

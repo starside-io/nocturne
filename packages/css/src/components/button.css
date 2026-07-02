@@ -1,0 +1,93 @@
+/**
+ * Button
+ * Uppercase mono, clipped bottom-right/top-left corners, glow on hover.
+ * <button class="noct-btn noct-btn--primary">Jack in</button>
+ */
+
+.noct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--noct-space-2);
+  height: 2.25rem;
+  padding: 0 var(--noct-space-4);
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: transparent;
+  color: var(--noct-text);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+  cursor: pointer;
+  transition: all var(--noct-duration-fast) var(--noct-ease-standard);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner-sm)) 0,
+    100% var(--noct-clip-corner-sm),
+    100% 100%,
+    var(--noct-clip-corner-sm) 100%,
+    0 calc(100% - var(--noct-clip-corner-sm))
+  );
+}
+
+.noct-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- sizes ---- */
+.noct-btn--sm { height: 1.75rem; padding: 0 var(--noct-space-3); font-size: var(--noct-text-xs); }
+.noct-btn--md { height: 2.25rem; padding: 0 var(--noct-space-4); font-size: var(--noct-text-sm); }
+.noct-btn--lg { height: 2.75rem; padding: 0 var(--noct-space-6); font-size: var(--noct-text-md); }
+
+/* ---- variants ---- */
+.noct-btn--primary {
+  background: var(--noct-primary);
+  color: #000;
+  border-color: var(--noct-primary);
+}
+.noct-btn--primary:hover:not(:disabled) {
+  background: var(--noct-primary-hot);
+  box-shadow: var(--noct-glow-primary);
+}
+
+.noct-btn--secondary {
+  background: transparent;
+  color: var(--noct-text);
+  border-color: var(--noct-border-strong);
+}
+.noct-btn--secondary:hover:not(:disabled) {
+  border-color: var(--noct-primary);
+  color: var(--noct-primary);
+}
+
+.noct-btn--ghost {
+  background: transparent;
+  color: var(--noct-text-muted);
+  border-color: transparent;
+}
+.noct-btn--ghost:hover:not(:disabled) {
+  color: var(--noct-primary);
+  background: var(--noct-elevated);
+}
+
+.noct-btn--danger {
+  background: var(--noct-danger);
+  color: #fff;
+  border-color: var(--noct-danger);
+}
+.noct-btn--danger:hover:not(:disabled) {
+  background: var(--noct-magenta-dim);
+}
+
+.noct-btn--cyan {
+  background: transparent;
+  color: var(--noct-info);
+  border-color: var(--noct-info);
+}
+.noct-btn--cyan:hover:not(:disabled) {
+  background: var(--noct-info);
+  color: #000;
+  box-shadow: var(--noct-glow-info);
+}

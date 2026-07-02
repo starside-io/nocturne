@@ -1,0 +1,73 @@
+/**
+ * Alert
+ * Bordered message with a left bar and a [TAG] prefix.
+ * <div class="noct-alert noct-alert--warning">
+ *   <div class="noct-alert__head"><span class="noct-alert__tag">[WARN]</span>
+ *     <span class="noct-alert__title">Low signal</span></div>
+ *   <div class="noct-alert__body">…</div>
+ * </div>
+ */
+
+.noct-alert {
+  position: relative;
+  border: var(--noct-border-hairline) solid var(--noct-info);
+  background: var(--noct-surface);
+  padding: var(--noct-space-4);
+  padding-left: var(--noct-space-5);
+}
+
+.noct-alert::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--noct-border-rail);
+  background: var(--noct-info);
+}
+
+.noct-alert__head {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  margin-bottom: var(--noct-space-1);
+}
+
+.noct-alert__tag {
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-info);
+}
+
+.noct-alert__title {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-semibold);
+  color: var(--noct-text);
+}
+
+.noct-alert__body {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-muted);
+}
+
+/* ---- tones ---- */
+.noct-alert--info { border-color: var(--noct-info); }
+.noct-alert--info::before { background: var(--noct-info); }
+.noct-alert--info .noct-alert__tag { color: var(--noct-info); }
+
+.noct-alert--warning { border-color: var(--noct-warning); }
+.noct-alert--warning::before { background: var(--noct-warning); }
+.noct-alert--warning .noct-alert__tag { color: var(--noct-warning); }
+
+.noct-alert--danger { border-color: var(--noct-danger); }
+.noct-alert--danger::before { background: var(--noct-danger); }
+.noct-alert--danger .noct-alert__tag { color: var(--noct-danger); }
+
+.noct-alert--success { border-color: var(--noct-success); }
+.noct-alert--success::before { background: var(--noct-success); }
+.noct-alert--success .noct-alert__tag { color: var(--noct-success); }

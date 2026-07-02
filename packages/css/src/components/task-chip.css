@@ -1,0 +1,58 @@
+/**
+ * Task chip
+ * Cyan-bordered notification block with a status pill.
+ * <div class="noct-task">
+ *   <div class="noct-task__meta">
+ *     <span class="noct-task__kind">TASK</span>
+ *     <span class="noct-task__id">t-4821</span>
+ *     <span class="noct-task__status noct-task__status--running">running</span>
+ *   </div>
+ *   <div class="noct-task__desc">Rebuilding search index…</div>
+ * </div>
+ */
+
+.noct-task {
+  border: var(--noct-border-hairline) solid var(--noct-info);
+  background: var(--noct-elevated);
+  padding: var(--noct-space-3);
+}
+
+.noct-task__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--noct-space-2);
+  margin-bottom: 0.375rem;
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-mono-cap);
+}
+
+.noct-task__kind {
+  font-weight: var(--noct-weight-bold);
+  color: var(--noct-info);
+}
+
+.noct-task__id {
+  color: var(--noct-text);
+}
+
+.noct-task__status {
+  padding: 1px 0.375rem;
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  font-size: 11px;
+  font-weight: var(--noct-weight-bold);
+  color: var(--noct-text-muted);
+}
+.noct-task__status--completed { color: var(--noct-success); border-color: var(--noct-success); }
+.noct-task__status--failed { color: var(--noct-danger); border-color: var(--noct-danger); }
+.noct-task__status--running { color: var(--noct-primary); border-color: var(--noct-primary); }
+.noct-task__status--pending { color: var(--noct-accent-orange); border-color: var(--noct-accent-orange); }
+
+.noct-task__desc {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  line-height: var(--noct-leading-snug);
+  color: var(--noct-text);
+}

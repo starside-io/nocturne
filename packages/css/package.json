@@ -1,0 +1,33 @@
+{
+  "name": "@nocturne/css",
+  "version": "0.1.0",
+  "description": "Framework-agnostic CSS for the Nocturne design system. Class-based components (button, card, panel, alert, forms and more) that work in any HTML, no build step required.",
+  "keywords": ["css", "design-system", "cyberpunk", "components", "framework-agnostic", "nocturne"],
+  "license": "Apache-2.0",
+  "author": "Mederic Burlet",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/starside-io/nocturne.git",
+    "directory": "packages/css"
+  },
+  "main": "./dist/nocturne.css",
+  "style": "./dist/nocturne.css",
+  "exports": {
+    ".": "./dist/nocturne.css",
+    "./bundle": "./dist/nocturne.css",
+    "./src/*": "./src/*",
+    "./components/*": "./src/components/*"
+  },
+  "files": ["dist", "src"],
+  "sideEffects": ["*.css"],
+  "dependencies": {
+    "@nocturne/tokens": "workspace:*"
+  },
+  "scripts": {
+    "build": "node ./scripts/bundle.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,172 @@
+/**
+ * Form controls: field, label, input, textarea, select, checkbox.
+ * Mono text, hairline borders, yellow focus ring with a soft glow.
+ */
+
+.noct-field {
+  display: block;
+}
+
+.noct-field__label,
+.noct-label-el {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-text-muted);
+}
+
+.noct-field__hint {
+  margin-top: var(--noct-space-1);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  color: var(--noct-text-dim);
+}
+
+.noct-field__error {
+  margin-top: var(--noct-space-1);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  color: var(--noct-danger);
+}
+
+/* ---- input & textarea ---- */
+.noct-input,
+.noct-textarea {
+  width: 100%;
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  background: var(--noct-surface);
+  color: var(--noct-text);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  outline: none;
+  transition: border-color var(--noct-duration-fast) var(--noct-ease-standard),
+    box-shadow var(--noct-duration-fast) var(--noct-ease-standard),
+    background var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-input {
+  height: 2.25rem;
+  padding: 0 var(--noct-space-3);
+}
+
+.noct-textarea {
+  padding: var(--noct-space-2) var(--noct-space-3);
+  resize: vertical;
+}
+
+.noct-input::placeholder,
+.noct-textarea::placeholder {
+  color: var(--noct-text-dim);
+}
+
+.noct-input:hover,
+.noct-textarea:hover {
+  border-color: var(--noct-border-strong);
+}
+
+.noct-input:focus,
+.noct-textarea:focus {
+  border-color: var(--noct-primary);
+  background: var(--noct-elevated);
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-input--invalid,
+.noct-input[aria-invalid="true"] {
+  border-color: var(--noct-danger);
+}
+
+/* ---- select ---- */
+.noct-select {
+  position: relative;
+  display: block;
+}
+
+.noct-select__el {
+  width: 100%;
+  height: 2.25rem;
+  padding: 0 2rem 0 var(--noct-space-3);
+  appearance: none;
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  background: var(--noct-surface);
+  color: var(--noct-text);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  outline: none;
+  transition: border-color var(--noct-duration-fast) var(--noct-ease-standard),
+    box-shadow var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-select__el:hover {
+  border-color: var(--noct-border-strong);
+}
+.noct-select__el:focus {
+  border-color: var(--noct-primary);
+  box-shadow: 0 0 0 1px var(--noct-primary);
+}
+
+.noct-select__caret {
+  position: absolute;
+  right: var(--noct-space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--noct-primary);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+}
+
+/* ---- checkbox ---- */
+.noct-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-muted);
+}
+.noct-checkbox:hover {
+  color: var(--noct-text);
+}
+
+.noct-checkbox__box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: var(--noct-surface);
+  transition: border-color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-checkbox:hover .noct-checkbox__box {
+  border-color: var(--noct-primary);
+}
+
+.noct-checkbox__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.noct-checkbox__tick {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--noct-primary);
+  display: none;
+}
+.noct-checkbox__input:checked ~ .noct-checkbox__tick {
+  display: block;
+}
+.noct-checkbox__input:focus-visible ~ .noct-checkbox__box {
+  box-shadow: 0 0 0 2px var(--noct-primary);
+}

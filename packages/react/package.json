@@ -1,0 +1,44 @@
+{
+  "name": "@nocturne/react",
+  "version": "0.1.0",
+  "description": "React components for the Nocturne design system. Thin, typed wrappers over the framework-agnostic @nocturne/css classes.",
+  "keywords": ["react", "design-system", "components", "cyberpunk", "nocturne", "ui"],
+  "license": "Apache-2.0",
+  "author": "Mederic Burlet",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/starside-io/nocturne.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@nocturne/css": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

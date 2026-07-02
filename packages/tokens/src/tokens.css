@@ -1,0 +1,163 @@
+/**
+ * Nocturne Design Tokens
+ * Framework-agnostic CSS custom properties. Import this once at the root of any
+ * app (or use @nocturne/css which bundles it). Everything else references
+ * these variables, never a raw hex value.
+ *
+ * Generated from tokens.json. Prefix: --noct-
+ */
+
+:root {
+  /* ---- raw palette ---- */
+  --noct-black: #07070b;
+  --noct-ink-900: #05050a;
+  --noct-ink-850: #0c0c14;
+  --noct-ink-800: #10101a;
+  --noct-ink-700: #21213244;
+  --noct-ink-600: #2a2a3d;
+  --noct-ink-500: #3d3d52;
+  --noct-ink-400: #5a5a78;
+  --noct-ink-300: #8a8aa0;
+  --noct-ink-200: #c4c4d4;
+  --noct-ink-100: #f4f4f8;
+
+  --noct-yellow: #fcee0a;
+  --noct-yellow-hot: #fff700;
+  --noct-yellow-dim: #b8ad07;
+  --noct-cyan: #00f0ff;
+  --noct-cyan-dim: #00b3bf;
+  --noct-magenta: #ff003c;
+  --noct-magenta-dim: #b80029;
+  --noct-pink: #ff2e88;
+  --noct-violet: #7a3cff;
+  --noct-green: #00ff9d;
+  --noct-orange: #ff8a00;
+
+  /* ---- semantic aliases (use these) ---- */
+  --noct-bg: var(--noct-black);
+  --noct-surface: var(--noct-ink-800);
+  --noct-elevated: var(--noct-ink-600);
+  --noct-overlay: var(--noct-ink-700);
+  --noct-border: var(--noct-ink-500);
+  --noct-border-strong: var(--noct-ink-400);
+
+  --noct-text: var(--noct-ink-100);
+  --noct-text-muted: var(--noct-ink-200);
+  --noct-text-dim: var(--noct-ink-300);
+
+  --noct-primary: var(--noct-yellow);
+  --noct-primary-hot: var(--noct-yellow-hot);
+  --noct-primary-dim: var(--noct-yellow-dim);
+  --noct-info: var(--noct-cyan);
+  --noct-danger: var(--noct-magenta);
+  --noct-success: var(--noct-green);
+  --noct-warning: var(--noct-yellow);
+  --noct-accent-violet: var(--noct-violet);
+  --noct-accent-pink: var(--noct-pink);
+  --noct-accent-orange: var(--noct-orange);
+
+  /* ---- glow rgb channels (for rgba() composition) ---- */
+  --noct-primary-rgb: 252, 238, 10;
+  --noct-info-rgb: 0, 240, 255;
+  --noct-danger-rgb: 255, 0, 60;
+  --noct-success-rgb: 0, 255, 157;
+  --noct-violet-rgb: 122, 60, 255;
+
+  /* ---- type ---- */
+  --noct-font-sans: "Rajdhani", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --noct-font-display: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --noct-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", monospace;
+
+  --noct-weight-regular: 400;
+  --noct-weight-semibold: 600;
+  --noct-weight-bold: 700;
+
+  --noct-text-xs: 0.7rem;
+  --noct-text-sm: 0.8rem;
+  --noct-text-base: 0.9rem;
+  --noct-text-md: 1rem;
+  --noct-text-lg: 1.15rem;
+  --noct-text-xl: 1.35rem;
+  --noct-text-2xl: 1.6rem;
+  --noct-text-3xl: 2rem;
+  --noct-text-4xl: 2.5rem;
+
+  --noct-tracking-tight: -0.01em;
+  --noct-tracking-normal: 0;
+  --noct-tracking-wide: 0.05em;
+  --noct-tracking-wider: 0.1em;
+  --noct-tracking-widest: 0.2em;
+  --noct-tracking-mono-cap: 0.18em;
+  --noct-tracking-logo: 0.3em;
+
+  --noct-leading-none: 1;
+  --noct-leading-tight: 1.15;
+  --noct-leading-snug: 1.35;
+  --noct-leading-normal: 1.5;
+
+  /* ---- space ---- */
+  --noct-space-0: 0;
+  --noct-space-1: 0.25rem;
+  --noct-space-2: 0.5rem;
+  --noct-space-3: 0.75rem;
+  --noct-space-4: 1rem;
+  --noct-space-5: 1.25rem;
+  --noct-space-6: 1.5rem;
+  --noct-space-8: 2rem;
+  --noct-space-10: 2.5rem;
+  --noct-space-12: 3rem;
+  --noct-space-16: 4rem;
+
+  /* ---- radius ---- */
+  --noct-radius-none: 0;
+  --noct-radius-xs: 2px;
+  --noct-radius-sm: 3px;
+  --noct-radius-md: 4px;
+  --noct-radius-lg: 6px;
+
+  /* ---- borders ---- */
+  --noct-border-hairline: 1px;
+  --noct-border-rail: 3px;
+  --noct-border-notch: 2px;
+
+  /* ---- shadows / glows ---- */
+  --noct-glow-primary: 0 0 24px rgba(252, 238, 10, 0.45);
+  --noct-glow-primary-soft: 0 0 24px rgba(252, 238, 10, 0.18);
+  --noct-glow-info: 0 0 20px rgba(0, 240, 255, 0.45);
+  --noct-glow-info-soft: 0 0 24px rgba(0, 240, 255, 0.18);
+  --noct-glow-danger: 0 0 24px rgba(255, 0, 60, 0.18);
+  --noct-glow-success: 0 0 24px rgba(0, 255, 157, 0.18);
+  --noct-glow-violet: 0 0 24px rgba(122, 60, 255, 0.18);
+  --noct-focus-ring: 0 0 0 1px var(--noct-primary), 0 0 18px rgba(252, 238, 10, 0.18);
+
+  /* ---- motion ---- */
+  --noct-duration-fast: 150ms;
+  --noct-duration-base: 200ms;
+  --noct-duration-slow: 300ms;
+  --noct-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --noct-ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* ---- z-index ---- */
+  --noct-z-base: 0;
+  --noct-z-raised: 10;
+  --noct-z-sticky: 40;
+  --noct-z-overlay: 50;
+  --noct-z-modal: 60;
+  --noct-z-toast: 80;
+
+  /* ---- layout ---- */
+  --noct-content-max: 1400px;
+
+  /* ---- effects ---- */
+  --noct-clip-corner: 12px;
+  --noct-clip-corner-sm: 6px;
+}
+
+/* Respect reduced-motion at the token layer so every animated utility inherits it. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --noct-duration-fast: 0ms;
+    --noct-duration-base: 0ms;
+    --noct-duration-slow: 0ms;
+  }
+}
