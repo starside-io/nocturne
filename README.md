@@ -82,8 +82,11 @@ color.primary; // "#fcee0a"
 ## Components
 
 Button · Badge · Card · Panel · Alert · Input · Textarea · Select · Checkbox ·
-Field / Label · Tabs · Progress · StatTile · Divider · Disclosure · TaskChip ·
-SectionHeader · TopBar · Skeleton · Dot
+Radio · Switch · Slider · Combobox · Field / Label · Tabs · Progress · StatTile ·
+Divider · Disclosure · TaskChip · SectionHeader · TopBar · Skeleton · Dot ·
+Modal · Drawer · Toast · Tooltip · DropdownMenu · CommandPalette · Table · Tag ·
+Avatar · CodeBlock · EmptyState · Spinner · Breadcrumbs · Accordion · Stepper ·
+Sidebar
 
 Every component exists both as a CSS class API and a React component.
 

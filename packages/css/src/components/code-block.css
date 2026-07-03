@@ -1,0 +1,103 @@
+/**
+ * Code block
+ * Terminal-flavored code display with a header bar, language tag, and copy button.
+ * <div class="noct-code">
+ *   <div class="noct-code__header">
+ *     <span class="noct-code__title">daemon.ts</span>
+ *     <span class="noct-code__lang">[TS]</span>
+ *     <button class="noct-code__copy">Copy</button>
+ *   </div>
+ *   <div class="noct-code__body"><pre class="noct-code__pre">console.log("hi");</pre></div>
+ * </div>
+ */
+
+.noct-code {
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  background: var(--noct-surface);
+}
+
+.noct-code__header {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  padding: var(--noct-space-2) var(--noct-space-3);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-code__title {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-mono-cap);
+  color: var(--noct-text-dim);
+}
+
+.noct-code__lang {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-bold);
+  letter-spacing: var(--noct-tracking-wider);
+  color: var(--noct-primary);
+}
+
+.noct-code__copy {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 0 var(--noct-space-2);
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: transparent;
+  color: var(--noct-text-dim);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+  cursor: pointer;
+  transition: all var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-code__copy:hover {
+  color: var(--noct-primary);
+  border-color: var(--noct-primary);
+}
+
+.noct-code__copy:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-code__body {
+  overflow-x: auto;
+  padding: var(--noct-space-3);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(255, 255, 255, 0.015) 2px,
+    rgba(255, 255, 255, 0.015) 3px
+  );
+}
+
+.noct-code__pre {
+  margin: 0;
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  line-height: var(--noct-leading-snug);
+  color: var(--noct-text-muted);
+}
+
+.noct-code__line {
+  display: flex;
+  gap: var(--noct-space-3);
+  white-space: pre;
+}
+
+.noct-code__line-no {
+  min-width: 2ch;
+  text-align: right;
+  user-select: none;
+  color: var(--noct-text-dim);
+  opacity: 0.6;
+}

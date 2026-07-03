@@ -1,0 +1,128 @@
+/**
+ * Drawer
+ * Side sheet sliding in over a dimmed scrim. Mono uppercase header, scrolling body.
+ * <div class="noct-drawer noct-drawer--right">
+ *   <div class="noct-drawer__scrim"></div>
+ *   <div class="noct-drawer__panel" role="dialog" aria-modal="true">
+ *     <div class="noct-drawer__header"><span class="noct-drawer__title">Loadout</span>
+ *       <button class="noct-drawer__close" aria-label="Close">&#10005;</button></div>
+ *     <div class="noct-drawer__body">…</div>
+ *     <div class="noct-drawer__footer">…</div>
+ *   </div>
+ * </div>
+ */
+
+.noct-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--noct-z-overlay);
+}
+
+.noct-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--noct-overlay);
+}
+
+.noct-drawer__panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 22rem;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--noct-surface);
+}
+
+.noct-drawer__panel:focus {
+  outline: none;
+}
+
+.noct-drawer__panel:focus-visible {
+  box-shadow: var(--noct-focus-ring);
+}
+
+/* ---- sides ---- */
+.noct-drawer--right .noct-drawer__panel {
+  right: 0;
+  border-left: var(--noct-border-hairline) solid var(--noct-border);
+  animation: noct-drawer-in-right var(--noct-duration-slow) var(--noct-ease-out);
+}
+
+.noct-drawer--left .noct-drawer__panel {
+  left: 0;
+  border-right: var(--noct-border-hairline) solid var(--noct-border);
+  animation: noct-drawer-in-left var(--noct-duration-slow) var(--noct-ease-out);
+}
+
+@keyframes noct-drawer-in-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+@keyframes noct-drawer-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+
+.noct-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--noct-space-2);
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-drawer__title {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-primary);
+}
+
+.noct-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  background: transparent;
+  color: var(--noct-text-dim);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  cursor: pointer;
+  transition: all var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-drawer__close:hover {
+  color: var(--noct-primary);
+  background: var(--noct-elevated);
+}
+
+.noct-drawer__close:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--noct-space-4);
+  font-family: var(--noct-font-sans);
+  font-size: var(--noct-text-base);
+  line-height: var(--noct-leading-normal);
+  color: var(--noct-text-muted);
+}
+
+.noct-drawer__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--noct-space-2);
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-top: var(--noct-border-hairline) solid var(--noct-border);
+}

@@ -1,0 +1,155 @@
+/**
+ * Command palette
+ * Ctrl+K launcher: centered clipped panel on a scrim, mono prompt input, listbox results.
+ * <div class="noct-cmdk">
+ *   <div class="noct-cmdk__scrim"></div>
+ *   <div class="noct-cmdk__panel" role="dialog" aria-modal="true" aria-label="Command palette">
+ *     <div class="noct-cmdk__input-row"><span class="noct-cmdk__prompt" aria-hidden="true">&gt;</span>
+ *       <input class="noct-cmdk__input" role="combobox" placeholder="Type a command..." /></div>
+ *     <div class="noct-cmdk__list" role="listbox">
+ *       <div class="noct-cmdk__group">Netrun</div>
+ *       <div class="noct-cmdk__item noct-cmdk__item--active" role="option" aria-selected="true">
+ *         Jack in <span class="noct-cmdk__hint">Ctrl+J</span></div>
+ *     </div>
+ *   </div>
+ * </div>
+ */
+
+.noct-cmdk {
+  position: fixed;
+  inset: 0;
+  z-index: var(--noct-z-modal);
+}
+
+.noct-cmdk__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--noct-overlay);
+}
+
+.noct-cmdk__panel {
+  position: absolute;
+  top: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(38rem, calc(100vw - 2rem));
+  background: var(--noct-surface);
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner)) 0,
+    100% var(--noct-clip-corner),
+    100% 100%,
+    var(--noct-clip-corner) 100%,
+    0 calc(100% - var(--noct-clip-corner))
+  );
+  animation: noct-cmdk-in var(--noct-duration-base) var(--noct-ease-out);
+}
+
+@keyframes noct-cmdk-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(calc(-1 * var(--noct-space-2)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+.noct-cmdk__input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-cmdk__prompt {
+  color: var(--noct-primary);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-bold);
+  user-select: none;
+}
+
+.noct-cmdk__input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--noct-text);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  outline: none;
+}
+.noct-cmdk__input::placeholder {
+  color: var(--noct-text-dim);
+}
+
+.noct-cmdk__list {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: var(--noct-space-2) 0;
+}
+
+.noct-cmdk__group {
+  padding: var(--noct-space-2) var(--noct-space-4) var(--noct-space-1);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-text-dim);
+}
+
+.noct-cmdk__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--noct-space-3);
+  padding: var(--noct-space-2) var(--noct-space-4);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-muted);
+  cursor: pointer;
+  transition: background var(--noct-duration-fast) var(--noct-ease-standard),
+    color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-cmdk__item:hover {
+  color: var(--noct-text);
+  background: var(--noct-elevated);
+}
+
+.noct-cmdk__item--active,
+.noct-cmdk__item[aria-selected="true"] {
+  color: var(--noct-primary);
+  background: var(--noct-elevated);
+}
+.noct-cmdk__item--active::before,
+.noct-cmdk__item[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--noct-border-rail);
+  background: var(--noct-primary);
+  box-shadow: var(--noct-glow-primary-soft);
+}
+
+.noct-cmdk__hint {
+  color: var(--noct-text-dim);
+  font-size: var(--noct-text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wide);
+}
+
+.noct-cmdk__empty {
+  padding: var(--noct-space-4);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-dim);
+  text-align: center;
+}

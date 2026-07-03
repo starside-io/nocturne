@@ -1,0 +1,57 @@
+/**
+ * Empty state
+ * Centered placeholder block with a dashed border and faint grid backdrop.
+ * <div class="noct-empty">
+ *   <div class="noct-empty__icon">//</div>
+ *   <div class="noct-empty__title">No gigs found</div>
+ *   <div class="noct-empty__desc">Check back later.</div>
+ * </div>
+ */
+
+.noct-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--noct-space-4);
+  padding: var(--noct-space-12);
+  border: var(--noct-border-hairline) dashed var(--noct-border);
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(var(--noct-primary-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--noct-primary-rgb), 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.noct-empty__icon {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-3xl);
+  font-weight: var(--noct-weight-bold);
+  line-height: var(--noct-leading-none);
+  color: var(--noct-text-dim);
+  opacity: 0.6;
+}
+
+.noct-empty__title {
+  font-family: var(--noct-font-display);
+  font-size: var(--noct-text-xl);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wide);
+  line-height: var(--noct-leading-tight);
+  color: var(--noct-text);
+}
+
+.noct-empty__desc {
+  max-width: 36ch;
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  line-height: var(--noct-leading-normal);
+  color: var(--noct-text-dim);
+}
+
+.noct-empty__action {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+}

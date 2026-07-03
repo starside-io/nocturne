@@ -12,24 +12,20 @@ Progress · StatTile · Divider · Disclosure · TaskChip · SectionHeader · To
 Skeleton · Dot · utility effects (clip-corner, scanlines, grid-lines, glitch).
 Brand, voice, accessibility guidelines. CSS + React + doc site + Storybook.
 
+## Shipped since v0.1.0 (unreleased)
+
+Modal · Toast / ToastStack · Tooltip · Drawer · CommandPalette · Radio / RadioGroup ·
+Switch · Slider · Combobox · DropdownMenu · Table · Tag · Avatar · CodeBlock ·
+EmptyState · Spinner · Breadcrumbs · Accordion · Stepper · Sidebar.
+
 ---
 
 ## Recommended components
 
-### Overlays & interaction (P1, biggest current gap)
-- **Modal / Dialog** - focus trap, `aria-modal`, backdrop scrim (`--noct-overlay`), clipped corners. P1.
-- **Toast / Notification** - transient, stacked, tone-coded like Alert, auto-dismiss. P1.
-- **Tooltip** - hover/focus, mono text, small. P1.
-- **Dropdown Menu** - actions menu, keyboard nav, `role="menu"`. P1.
+### Overlays & interaction
 - **Popover** - anchored floating panel (base for menu/tooltip/combobox). P2.
-- **Command palette** - `Ctrl+K` fuzzy launcher. Extremely on-brand (terminal HUD). P2.
-- **Drawer / Sheet** - side panel for filters/detail. P2.
 
-### Form controls (P1)
-- **Radio / RadioGroup** - the obvious missing pair next to Checkbox. P1.
-- **Switch / Toggle** - on/off, glowing when active. P1.
-- **Slider / Range** - value scrubbing, glowing track. P2.
-- **Combobox / Autocomplete** - searchable select. P2.
+### Form controls
 - **Segmented control** - inline exclusive choice (like Tabs but for input). P2.
 - **Input add-ons** - prefix/suffix, icon slots, input groups. P2.
 - **File upload / dropzone** - P3.
@@ -37,26 +33,18 @@ Brand, voice, accessibility guidelines. CSS + React + doc site + Storybook.
 - **Form-level validation pattern** - error summary, required markers, `aria-describedby` wiring. P1 (pattern/doc, not just a component).
 
 ### Navigation (P2)
-- **Breadcrumbs** · **Pagination** · **Sidebar / nav rail** (vertical TopBar sibling) ·
-  **Vertical Menu** · **Stepper / wizard** · **Link** (styled anchor). Mostly P2.
+- **Pagination** · **Vertical Menu** · **Link** (styled anchor). Mostly P2.
 
-### Data display (P1 for a dashboard-heritage system)
-- **Table / DataGrid** - sortable, zebra, sticky header, tabular-nums. The reference app
-  is a dashboard, this is P1.
-- **Tag / Chip (removable)** - distinct from Badge (interactive, dismissible). P1.
-- **Avatar** - initials / image, square-ish. P2.
+### Data display
 - **List / ListItem** - P2.
-- **Accordion** - multi-item Disclosure group. P2.
-- **Code block / Terminal** - mono, line numbers, copy button. On-brand. P2.
 - **Log stream / Timeline** - append-only feed (the app has session logs). P2.
-- **Empty state** - uses grid-lines backdrop + one CTA. P2.
 - **Meter / radial gauge** - HUD dial. On-brand, the app had CostMeter. P3.
 - **Charts primitives** - the app has ActivityBars, Heatmap, spend bars. Ship a small
   charting layer or document a recommended lib + the data-viz palette. P2.
 
 ### Feedback & status (P2)
-- **Spinner / Loader** (indeterminate) · **Circular progress** · **Banner** (page-level,
-  full-width Alert) · **Inline validation**. P2.
+- **Circular progress** · **Banner** (page-level, full-width Alert) ·
+  **Inline validation**. P2.
 
 ### Layout & utility (P2/P3)
 - **Container / Stack / Grid / Cluster** primitives · **Split pane** · **Portal** ·
@@ -99,6 +87,6 @@ Brand, voice, accessibility guidelines. CSS + React + doc site + Storybook.
 
 ## Suggested next milestone (v0.2.0)
 
-Close the "real app" gap: **Modal, Toast, Tooltip, Dropdown Menu, Radio, Switch, Table,
-Tag (removable)** + the **theming** and **data-viz** guidelines + **a11y/visual tests in
-CI**. That set unblocks most product work while staying true to the brand.
+The component gap is closed (see "Shipped since v0.1.0"). What remains for v0.2.0:
+the **theming** and **data-viz** guidelines, an **Icon** wrapper + iconography doc,
+and **a11y/visual tests in CI**.
