@@ -426,9 +426,11 @@ uplink.inject(daemon);</pre></div>
             </div>
             <div class="noct-accordion__item">
               <button class="noct-accordion__trigger" aria-expanded="false"><span>ICE report</span><span class="noct-accordion__caret" aria-hidden="true">▸</span></button>
+              <div class="noct-accordion__panel" role="region">Black ICE detected on subnet 3. Trace risk: high.</div>
             </div>
             <div class="noct-accordion__item">
               <button class="noct-accordion__trigger" aria-expanded="false"><span>Danger zone</span><span class="noct-accordion__caret" aria-hidden="true">▸</span></button>
+              <div class="noct-accordion__panel" role="region">Irreversible operations. Proceed with care, choom.</div>
             </div>
           </div>
           <div class="noct-empty">
@@ -493,6 +495,30 @@ uplink.inject(daemon);</pre></div>
             tab.setAttribute("aria-selected", "true");
             if (panel) panel.textContent = bodies[i] ?? "";
           });
+        });
+      });
+
+      // Live fill for the range slider demo, mirrors what the React Slider does on change.
+      document.querySelectorAll(".noct-slider__input").forEach((input) => {
+        const valueEl = input.closest(".noct-slider")?.querySelector(".noct-slider__value");
+        const sync = () => {
+          const min = Number(input.min || 0);
+          const max = Number(input.max || 100);
+          const pct = ((Number(input.value) - min) / (max - min)) * 100;
+          input.style.setProperty("--noct-slider-fill", `${pct}%`);
+          if (valueEl) valueEl.textContent = input.value;
+        };
+        input.addEventListener("input", sync);
+        sync();
+      });
+
+      // Accordion toggle for the static demo.
+      document.querySelectorAll(".noct-accordion__trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".noct-accordion__item");
+          const open = trigger.getAttribute("aria-expanded") === "true";
+          trigger.setAttribute("aria-expanded", String(!open));
+          item?.classList.toggle("noct-accordion__item--open", !open);
         });
       });
     </script>

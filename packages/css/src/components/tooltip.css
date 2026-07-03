@@ -32,7 +32,7 @@
 }
 
 .noct-tooltip:hover .noct-tooltip__bubble,
-.noct-tooltip:focus-within .noct-tooltip__bubble {
+.noct-tooltip:has(:focus-visible) .noct-tooltip__bubble {
   opacity: 1;
   visibility: visible;
 }

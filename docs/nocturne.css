@@ -2404,7 +2404,7 @@ body.noct ::-webkit-scrollbar-thumb:hover {
 }
 
 .noct-tooltip:hover .noct-tooltip__bubble,
-.noct-tooltip:focus-within .noct-tooltip__bubble {
+.noct-tooltip:has(:focus-visible) .noct-tooltip__bubble {
   opacity: 1;
   visibility: visible;
 }
@@ -3154,6 +3154,10 @@ body.noct ::-webkit-scrollbar-thumb:hover {
   line-height: var(--noct-leading-normal);
 }
 
+.noct-accordion__trigger[aria-expanded="false"] + .noct-accordion__panel {
+  display: none;
+}
+
 /**
  * Stepper
  * Horizontal wizard progress: clipped square markers joined by hairline connectors.
@@ -3332,7 +3336,7 @@ body.noct ::-webkit-scrollbar-thumb:hover {
   padding: var(--noct-space-2) var(--noct-space-3);
   border: none;
   background: transparent;
-  color: var(--noct-text-dim);
+  color: var(--noct-text-muted);
   font-family: var(--noct-font-mono);
   font-size: var(--noct-text-sm);
   letter-spacing: var(--noct-tracking-wide);

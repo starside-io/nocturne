@@ -77,3 +77,7 @@
   color: var(--noct-text-dim);
   line-height: var(--noct-leading-normal);
 }
+
+.noct-accordion__trigger[aria-expanded="false"] + .noct-accordion__panel {
+  display: none;
+}

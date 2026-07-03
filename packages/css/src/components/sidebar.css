@@ -61,7 +61,7 @@
   padding: var(--noct-space-2) var(--noct-space-3);
   border: none;
   background: transparent;
-  color: var(--noct-text-dim);
+  color: var(--noct-text-muted);
   font-family: var(--noct-font-mono);
   font-size: var(--noct-text-sm);
   letter-spacing: var(--noct-tracking-wide);
