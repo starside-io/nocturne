@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { font } from "@nocturne/tokens";
+import { font } from "nocturne-tokens";
 
 const meta: Meta = { title: "Foundations/Typography", parameters: { layout: "padded" } };
 export default meta;

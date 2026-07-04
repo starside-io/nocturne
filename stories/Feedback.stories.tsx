@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Alert, Progress, StatTile, Skeleton, TaskChip, Tabs } from "@nocturne/react";
+import { Alert, Progress, StatTile, Skeleton, TaskChip, Tabs } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Feedback" };
 export default meta;

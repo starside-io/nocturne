@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Radio, RadioGroup } from "@nocturne/react";
+import { Radio, RadioGroup } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Radio" };
 export default meta;

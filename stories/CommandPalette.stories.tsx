@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Button, CommandPalette } from "@nocturne/react";
+import { Button, CommandPalette } from "nocturne-react";
 
 const meta: Meta = { title: "Components/CommandPalette" };
 export default meta;

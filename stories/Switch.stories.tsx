@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Switch } from "@nocturne/react";
+import { Switch } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Switch" };
 export default meta;

@@ -9,7 +9,7 @@ import {
   Dot,
   Badge,
   Button,
-} from "@nocturne/react";
+} from "nocturne-react";
 
 const meta: Meta = { title: "Layout/Structure", parameters: { layout: "padded" } };
 export default meta;

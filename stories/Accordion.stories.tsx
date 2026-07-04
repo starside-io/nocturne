@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Accordion } from "@nocturne/react";
+import { Accordion } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Accordion" };
 export default meta;

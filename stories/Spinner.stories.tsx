@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Spinner } from "@nocturne/react";
+import { Spinner } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Spinner" };
 export default meta;

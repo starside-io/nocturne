@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Breadcrumbs } from "@nocturne/react";
+import { Breadcrumbs } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Breadcrumbs" };
 export default meta;

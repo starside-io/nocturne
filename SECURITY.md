@@ -2,7 +2,7 @@
 
 Nocturne is a design system: CSS, design tokens, and small React wrappers with no
 network access, no data collection, and no runtime dependencies beyond React (a peer
-dependency of `@nocturne/react`). The attack surface is small, but reports are still
+dependency of `nocturne-react`). The attack surface is small, but reports are still
 welcome.
 
 ## Supported versions

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Toast, ToastStack, Button } from "@nocturne/react";
+import { Toast, ToastStack, Button } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Toast" };
 export default meta;

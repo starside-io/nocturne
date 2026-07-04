@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { CodeBlock } from "@nocturne/react";
+import { CodeBlock } from "nocturne-react";
 
 const meta: Meta = { title: "Components/CodeBlock" };
 export default meta;

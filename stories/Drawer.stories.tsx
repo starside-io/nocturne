@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Drawer, Button } from "@nocturne/react";
+import { Drawer, Button } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Drawer" };
 export default meta;

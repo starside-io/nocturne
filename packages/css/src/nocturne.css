@@ -1,14 +1,14 @@
 /**
  * Nocturne CSS - single entry point.
  *
- *   import "@nocturne/css";                     // everything
- *   import "@nocturne/css/components/button.css" // or cherry-pick
+ *   import "nocturne-css";                     // everything
+ *   import "nocturne-css/components/button.css" // or cherry-pick
  *
  * Bundles the design tokens, base layer, utilities and every component so a
  * plain HTML page can use the whole system with zero JavaScript.
  */
 
-@import "@nocturne/tokens/css";
+@import "nocturne-tokens/css";
 
 @import "./base.css";
 @import "./utilities.css";

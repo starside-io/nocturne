@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { color } from "@nocturne/tokens";
+import { color } from "nocturne-tokens";
 
 const meta: Meta = { title: "Foundations/Colors" };
 export default meta;

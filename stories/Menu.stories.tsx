@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { DropdownMenu } from "@nocturne/react";
+import { DropdownMenu } from "nocturne-react";
 
 const meta: Meta = { title: "Components/DropdownMenu" };
 export default meta;

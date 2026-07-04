@@ -16,9 +16,9 @@ Nocturne ships as three layers so you can take exactly what you need:
 
 | Package | What it is | Depends on |
 | --- | --- | --- |
-| [`@nocturne/tokens`](./packages/tokens) | Design tokens: colors, type, spacing, radii, shadows, motion. CSS vars + SCSS + JSON + typed JS. | nothing |
-| [`@nocturne/css`](./packages/css) | Framework-agnostic, class-based components. Plain HTML, no build step. | tokens |
-| [`@nocturne/react`](./packages/react) | Thin, typed React wrappers over the CSS classes. | css + react |
+| [`nocturne-tokens`](./packages/tokens) | Design tokens: colors, type, spacing, radii, shadows, motion. CSS vars + SCSS + JSON + typed JS. | nothing |
+| [`nocturne-css`](./packages/css) | Framework-agnostic, class-based components. Plain HTML, no build step. | tokens |
+| [`nocturne-react`](./packages/react) | Thin, typed React wrappers over the CSS classes. | css + react |
 
 Use the tokens alone, drop the CSS into any stack (Vue, Svelte, Astro, plain HTML),
 or pull the React components. Same visual language either way.
@@ -30,7 +30,7 @@ or pull the React components. Same visual language either way.
 ### Plain HTML (framework-agnostic)
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@nocturne/css/dist/nocturne.css" />
+<link rel="stylesheet" href="https://unpkg.com/nocturne-css/dist/nocturne.css" />
 
 <body class="noct-root noct-bg-wash noct-scanlines">
   <button class="noct-btn noct-btn--primary">Jack in</button>
@@ -45,12 +45,12 @@ or pull the React components. Same visual language either way.
 ### React
 
 ```bash
-pnpm add @nocturne/react @nocturne/css
+pnpm add nocturne-react nocturne-css
 ```
 
 ```tsx
-import "@nocturne/css";
-import { Button, Card, Badge } from "@nocturne/react";
+import "nocturne-css";
+import { Button, Card, Badge } from "nocturne-react";
 
 export default function App() {
   return (
@@ -64,7 +64,7 @@ export default function App() {
 ### Just the tokens
 
 ```css
-@import "@nocturne/tokens/css";
+@import "nocturne-tokens/css";
 
 .thing {
   color: var(--noct-primary);
@@ -73,7 +73,7 @@ export default function App() {
 ```
 
 ```ts
-import { color } from "@nocturne/tokens";
+import { color } from "nocturne-tokens";
 color.primary; // "#fcee0a"
 ```
 

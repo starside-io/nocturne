@@ -28,16 +28,16 @@ Initial public release. Design language extracted from NocturneOS.
 
 ### Added
 
-- **`@nocturne/tokens`** - design tokens as CSS custom properties, SCSS variables,
+- **`nocturne-tokens`** - design tokens as CSS custom properties, SCSS variables,
   JSON (source of truth) and typed JavaScript: full color palette with semantic
   aliases, Rajdhani/JetBrains Mono type scale, 4px spacing grid, radii, neon glow
   shadows, motion and z-index tokens. Reduced-motion handling at the token layer.
-- **`@nocturne/css`** - framework-agnostic, class-based components: Button, Badge,
+- **`nocturne-css`** - framework-agnostic, class-based components: Button, Badge,
   Card, Alert, form controls (Field, Label, Input, Textarea, Select, Checkbox),
   Panel, Tabs, Progress, StatTile, Divider, Disclosure, TaskChip, SectionHeader,
   TopBar, Skeleton. Base layer, utility effects (clip-corner, scanlines, grid-lines,
   glitch, status dot) and a prebuilt standalone `dist/nocturne.css` bundle.
-- **`@nocturne/react`** - typed React wrappers for every component plus a `Dot`
+- **`nocturne-react`** - typed React wrappers for every component plus a `Dot`
   and `cn` helper.
 - **Brand guidelines** - logo usage, color, typography, shape, motion, textures,
   iconography and do/don't; plus voice & tone and accessibility (contrast table,

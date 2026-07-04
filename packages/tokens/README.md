@@ -1,4 +1,4 @@
-# @nocturne/tokens
+# nocturne-tokens
 
 Design tokens for the [Nocturne design system](https://github.com/starside-io/nocturne).
 The single source of truth for color, typography, spacing, radii, shadows and motion,
@@ -7,7 +7,7 @@ delivered in four formats.
 ## Install
 
 ```bash
-pnpm add @nocturne/tokens
+pnpm add nocturne-tokens
 ```
 
 ## Use
@@ -15,7 +15,7 @@ pnpm add @nocturne/tokens
 **CSS custom properties** (recommended, runtime-themeable):
 
 ```css
-@import "@nocturne/tokens/css";
+@import "nocturne-tokens/css";
 
 .thing { color: var(--noct-primary); border: 1px solid var(--noct-border); }
 ```
@@ -23,15 +23,15 @@ pnpm add @nocturne/tokens
 **Typed JavaScript / TypeScript:**
 
 ```ts
-import { color, font, space } from "@nocturne/tokens";
+import { color, font, space } from "nocturne-tokens";
 color.primary; // "#fcee0a"
 font.family.mono;
 ```
 
-**SCSS:** `@use "@nocturne/tokens/scss";`
+**SCSS:** `@use "nocturne-tokens/scss";`
 
 **Raw JSON** (source of truth, for your own build pipeline):
-`@nocturne/tokens/json`.
+`nocturne-tokens/json`.
 
 ## What's inside
 

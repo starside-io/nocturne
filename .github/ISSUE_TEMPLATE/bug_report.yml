@@ -7,9 +7,9 @@ body:
     attributes:
       label: Package
       options:
-        - "@nocturne/tokens"
-        - "@nocturne/css"
-        - "@nocturne/react"
+        - "nocturne-tokens"
+        - "nocturne-css"
+        - "nocturne-react"
         - doc site / Storybook
         - other
     validations:
