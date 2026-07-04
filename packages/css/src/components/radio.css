@@ -1,0 +1,99 @@
+/**
+ * Radio
+ * Circular radio control with a glowing yellow dot when selected.
+ * <label class="noct-radio">
+ *   <span class="noct-radio__ring">
+ *     <input class="noct-radio__input" type="radio" name="district" />
+ *     <span class="noct-radio__dot" aria-hidden="true"></span>
+ *   </span>
+ *   Watson
+ * </label>
+ * Group several inside <div class="noct-radio-group" role="radiogroup">.
+ */
+
+.noct-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-muted);
+}
+.noct-radio:hover {
+  color: var(--noct-text);
+}
+
+.noct-radio__ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  border-radius: 50%;
+  background: var(--noct-surface);
+  transition: border-color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-radio:hover .noct-radio__ring {
+  border-color: var(--noct-primary);
+}
+
+.noct-radio__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.noct-radio__input:disabled {
+  cursor: not-allowed;
+}
+
+.noct-radio__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--noct-primary);
+  box-shadow: 0 0 8px var(--noct-primary);
+  display: none;
+}
+.noct-radio__input:checked ~ .noct-radio__dot {
+  display: block;
+}
+.noct-radio:has(.noct-radio__input:checked) .noct-radio__ring {
+  border-color: var(--noct-primary);
+}
+.noct-radio:has(.noct-radio__input:focus-visible) .noct-radio__ring {
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-radio:has(.noct-radio__input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- group ---- */
+.noct-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--noct-space-2);
+}
+
+.noct-radio-group--row {
+  flex-direction: row;
+  gap: var(--noct-space-4);
+}
+
+.noct-radio-group__label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-text-muted);
+}

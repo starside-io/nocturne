@@ -1,0 +1,61 @@
+/**
+ * Tag
+ * Removable interactive chip with a toned hairline border and clipped corner.
+ * <span class="noct-tag noct-tag--cyan">netrunner<button class="noct-tag__remove" aria-label="Remove">✕</button></span>
+ */
+
+.noct-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  padding: var(--noct-space-1) var(--noct-space-2);
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: transparent;
+  color: var(--noct-text-muted);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-mono-cap);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner-sm)) 0,
+    100% var(--noct-clip-corner-sm),
+    100% 100%,
+    var(--noct-clip-corner-sm) 100%,
+    0 calc(100% - var(--noct-clip-corner-sm))
+  );
+}
+
+/* ---- tones ---- */
+.noct-tag--primary { color: var(--noct-primary); border-color: var(--noct-primary); }
+.noct-tag--cyan { color: var(--noct-info); border-color: var(--noct-info); }
+.noct-tag--violet { color: var(--noct-accent-violet); border-color: var(--noct-accent-violet); }
+.noct-tag--danger { color: var(--noct-danger); border-color: var(--noct-danger); }
+.noct-tag--success { color: var(--noct-success); border-color: var(--noct-success); }
+
+/* ---- remove button ---- */
+.noct-tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--noct-text-dim);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  line-height: var(--noct-leading-none);
+  cursor: pointer;
+  transition: all var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-tag__remove:hover {
+  color: var(--noct-danger);
+  text-shadow: 0 0 8px rgba(var(--noct-danger-rgb), 0.6);
+}
+
+.noct-tag__remove:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}

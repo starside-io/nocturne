@@ -1,0 +1,114 @@
+/**
+ * Stepper
+ * Horizontal wizard progress: clipped square markers joined by hairline connectors.
+ * <ol class="noct-stepper" aria-label="Progress">
+ *   <li class="noct-stepper__step noct-stepper__step--done">
+ *     <span class="noct-stepper__marker" aria-hidden="true">✓</span>
+ *     <span class="noct-stepper__label">Brief</span>
+ *     <span class="noct-stepper__connector noct-stepper__connector--done" aria-hidden="true"></span>
+ *   </li>
+ *   <li class="noct-stepper__step noct-stepper__step--active" aria-current="step">
+ *     <span class="noct-stepper__marker" aria-hidden="true">2</span>
+ *     <span class="noct-stepper__label">Infiltrate</span>
+ *   </li>
+ * </ol>
+ */
+
+.noct-stepper {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noct-stepper__step {
+  display: flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  flex: 1;
+}
+.noct-stepper__step:last-child {
+  flex: none;
+}
+
+.noct-stepper__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: transparent;
+  color: var(--noct-text-dim);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-bold);
+  transition: all var(--noct-duration-fast) var(--noct-ease-standard);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner-sm)) 0,
+    100% var(--noct-clip-corner-sm),
+    100% 100%,
+    var(--noct-clip-corner-sm) 100%,
+    0 calc(100% - var(--noct-clip-corner-sm))
+  );
+}
+
+.noct-stepper__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.noct-stepper__label {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+  color: var(--noct-text-dim);
+  white-space: nowrap;
+  transition: color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-stepper__hint {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  letter-spacing: var(--noct-tracking-wide);
+  color: var(--noct-text-dim);
+  white-space: nowrap;
+}
+
+.noct-stepper__connector {
+  flex: 1;
+  min-width: var(--noct-space-4);
+  height: var(--noct-border-hairline);
+  margin: 0 var(--noct-space-2);
+  background: var(--noct-border);
+}
+.noct-stepper__connector--done {
+  background: var(--noct-success);
+}
+
+/* ---- states ---- */
+.noct-stepper__step--done .noct-stepper__marker {
+  border-color: var(--noct-success);
+  background: var(--noct-success);
+  color: #000;
+}
+.noct-stepper__step--done .noct-stepper__label {
+  color: var(--noct-text-muted);
+}
+
+.noct-stepper__step--active .noct-stepper__marker,
+.noct-stepper__step[aria-current="step"] .noct-stepper__marker {
+  border-color: var(--noct-primary);
+  background: var(--noct-primary);
+  color: #000;
+  box-shadow: var(--noct-glow-primary);
+}
+.noct-stepper__step--active .noct-stepper__label,
+.noct-stepper__step[aria-current="step"] .noct-stepper__label {
+  color: var(--noct-primary);
+}

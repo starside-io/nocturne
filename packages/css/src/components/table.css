@@ -1,0 +1,101 @@
+/**
+ * Table
+ * Data table with mono uppercase headers, hairline rules, and sortable columns.
+ * <table class="noct-table noct-table--striped">
+ *   <thead><tr><th>Gig</th><th class="noct-table__cell--num">Payout</th></tr></thead>
+ *   <tbody><tr><td>The Pickup</td><td class="noct-table__cell--num">12,000</td></tr></tbody>
+ * </table>
+ */
+
+.noct-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  background: var(--noct-surface);
+}
+
+.noct-table th {
+  padding: var(--noct-space-2) var(--noct-space-3);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border-strong);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  text-align: left;
+  color: var(--noct-text-dim);
+}
+
+.noct-table td {
+  padding: var(--noct-space-2) var(--noct-space-3);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-muted);
+}
+
+.noct-table tbody tr {
+  transition: background var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-table tbody tr:hover {
+  background: var(--noct-elevated);
+}
+
+/* ---- modifiers ---- */
+.noct-table--striped tbody tr:nth-child(odd) {
+  background: rgba(var(--noct-primary-rgb), 0.02);
+}
+
+.noct-table--striped tbody tr:hover {
+  background: var(--noct-elevated);
+}
+
+.noct-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  background: var(--noct-surface);
+  z-index: var(--noct-z-raised);
+}
+
+/* ---- numeric cells ---- */
+.noct-table__cell--num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- sortable headers ---- */
+.noct-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--noct-space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-table__sort:hover {
+  color: var(--noct-primary);
+}
+
+.noct-table th[aria-sort] .noct-table__sort {
+  color: var(--noct-primary);
+}
+
+.noct-table th[aria-sort="ascending"] .noct-table__sort::after {
+  content: "▲";
+  font-size: var(--noct-text-xs);
+  color: var(--noct-primary);
+}
+
+.noct-table th[aria-sort="descending"] .noct-table__sort::after {
+  content: "▼";
+  font-size: var(--noct-text-xs);
+  color: var(--noct-primary);
+}

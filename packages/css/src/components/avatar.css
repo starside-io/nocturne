@@ -1,0 +1,49 @@
+/**
+ * Avatar
+ * Square identity block with a clipped corner. Shows an image or mono initials.
+ * <span class="noct-avatar noct-avatar--md noct-avatar--cyan">VS</span>
+ */
+
+.noct-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: var(--noct-surface);
+  color: var(--noct-text-muted);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wide);
+  user-select: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner-sm)) 0,
+    100% var(--noct-clip-corner-sm),
+    100% 100%,
+    var(--noct-clip-corner-sm) 100%,
+    0 calc(100% - var(--noct-clip-corner-sm))
+  );
+}
+
+/* ---- sizes ---- */
+.noct-avatar--sm { width: 1.75rem; height: 1.75rem; font-size: var(--noct-text-xs); }
+.noct-avatar--md { width: 2.25rem; height: 2.25rem; font-size: var(--noct-text-sm); }
+.noct-avatar--lg { width: 3rem; height: 3rem; font-size: var(--noct-text-md); }
+
+/* ---- tones ---- */
+.noct-avatar--primary { color: var(--noct-primary); border-color: var(--noct-primary); }
+.noct-avatar--cyan { color: var(--noct-info); border-color: var(--noct-info); }
+.noct-avatar--violet { color: var(--noct-accent-violet); border-color: var(--noct-accent-violet); }
+
+/* ---- image ---- */
+.noct-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

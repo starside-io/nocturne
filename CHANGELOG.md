@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
+- 20 new components, each shipped as CSS classes, a typed React wrapper and a story:
+  - Overlays: Modal, Toast (+ ToastStack), Tooltip, Drawer, CommandPalette.
+  - Form controls: Radio (+ RadioGroup), Switch, Slider, Combobox, DropdownMenu.
+  - Data display: Table (sortable, striped, sticky header), Tag (removable),
+    Avatar, CodeBlock (copy button, line numbers), EmptyState, Spinner.
+  - Navigation: Breadcrumbs, Accordion, Stepper, Sidebar.
 - Storybook coverage for every component: `Layout/Structure` (Panel, SectionHeader,
   Divider, TopBar, Disclosure, Dot) and `Foundations/Typography` +
   `Foundations/Space & Effects` stories.

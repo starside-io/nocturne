@@ -1,0 +1,83 @@
+/**
+ * Accordion
+ * Bordered stack of collapsible sections with a rotating yellow caret.
+ * <div class="noct-accordion">
+ *   <div class="noct-accordion__item noct-accordion__item--open">
+ *     <button class="noct-accordion__trigger" aria-expanded="true">
+ *       <span>Uplink</span><span class="noct-accordion__caret" aria-hidden="true">▸</span>
+ *     </button>
+ *     <div class="noct-accordion__panel" role="region">…</div>
+ *   </div>
+ * </div>
+ */
+
+.noct-accordion {
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  background: var(--noct-surface);
+}
+
+.noct-accordion__item {
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+.noct-accordion__item:last-child {
+  border-bottom: 0;
+}
+
+.noct-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--noct-space-3);
+  width: 100%;
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border: none;
+  background: transparent;
+  color: var(--noct-text-muted);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--noct-duration-fast) var(--noct-ease-standard),
+    color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-accordion__trigger:hover {
+  background: var(--noct-elevated);
+  color: var(--noct-text);
+}
+
+.noct-accordion__trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-accordion__trigger[aria-expanded="true"] {
+  color: var(--noct-primary);
+}
+
+.noct-accordion__caret {
+  color: var(--noct-primary);
+  font-size: var(--noct-text-xs);
+  transition: transform var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-accordion__trigger[aria-expanded="true"] .noct-accordion__caret,
+.noct-accordion__item--open .noct-accordion__caret {
+  transform: rotate(90deg);
+}
+
+.noct-accordion__panel {
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-top: var(--noct-border-hairline) solid var(--noct-border);
+  background: rgba(7, 7, 11, 0.4);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-dim);
+  line-height: var(--noct-leading-normal);
+}
+
+.noct-accordion__trigger[aria-expanded="false"] + .noct-accordion__panel {
+  display: none;
+}

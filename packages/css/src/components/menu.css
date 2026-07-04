@@ -1,0 +1,131 @@
+/**
+ * Menu
+ * Dropdown menu: mono uppercase trigger button and a surface panel of items.
+ * <div class="noct-menu">
+ *   <button class="noct-menu__trigger" aria-haspopup="menu" aria-expanded="true">
+ *     Actions <span class="noct-menu__caret" aria-hidden="true">&#9662;</span>
+ *   </button>
+ *   <div class="noct-menu__list" role="menu">
+ *     <button class="noct-menu__item" role="menuitem">Ping uplink
+ *       <span class="noct-menu__hint">Ctrl+P</span></button>
+ *     <button class="noct-menu__item noct-menu__item--danger" role="menuitem">Flatline</button>
+ *   </div>
+ * </div>
+ */
+
+.noct-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.noct-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--noct-space-2);
+  height: 2.25rem;
+  padding: 0 var(--noct-space-4);
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: transparent;
+  color: var(--noct-text);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+  cursor: pointer;
+  transition: all var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-menu__trigger:hover {
+  border-color: var(--noct-primary);
+  color: var(--noct-primary);
+}
+.noct-menu__trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+.noct-menu__trigger[aria-expanded="true"] {
+  border-color: var(--noct-primary);
+  color: var(--noct-primary);
+}
+
+.noct-menu__caret {
+  font-size: var(--noct-text-xs);
+  color: var(--noct-primary);
+  transition: transform var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-menu__trigger[aria-expanded="true"] .noct-menu__caret {
+  transform: rotate(180deg);
+}
+
+.noct-menu__list {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: var(--noct-z-overlay);
+  min-width: 12rem;
+  padding: var(--noct-space-1) 0;
+  background: var(--noct-surface);
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  animation: noct-menu-in var(--noct-duration-fast) var(--noct-ease-out);
+}
+
+.noct-menu__list--right {
+  left: auto;
+  right: 0;
+}
+
+@keyframes noct-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--noct-space-1)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.noct-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--noct-space-4);
+  width: 100%;
+  padding: var(--noct-space-2) var(--noct-space-3);
+  border: none;
+  background: transparent;
+  color: var(--noct-text-muted);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--noct-duration-fast) var(--noct-ease-standard),
+    color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-menu__item:hover,
+.noct-menu__item--active {
+  background: var(--noct-elevated);
+  color: var(--noct-primary);
+}
+
+.noct-menu__hint {
+  font-size: var(--noct-text-xs);
+  color: var(--noct-text-dim);
+}
+
+.noct-menu__item--danger {
+  color: var(--noct-danger);
+}
+.noct-menu__item--danger:hover,
+.noct-menu__item--danger.noct-menu__item--active {
+  background: var(--noct-elevated);
+  color: var(--noct-danger);
+}
+
+.noct-menu__item--disabled,
+.noct-menu__item[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}

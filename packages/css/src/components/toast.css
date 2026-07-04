@@ -1,0 +1,137 @@
+/**
+ * Toast
+ * Compact status message with a tone rail and mono [TAG] prefix, plus a fixed stack.
+ * <div class="noct-toast-stack noct-toast-stack--bottom-right">
+ *   <div class="noct-toast noct-toast--success" role="status">
+ *     <span class="noct-toast__tag">[OK]</span>
+ *     <div class="noct-toast__content">
+ *       <div class="noct-toast__title">Uplink stable</div>
+ *       <div class="noct-toast__message">…</div>
+ *     </div>
+ *     <button class="noct-toast__dismiss" aria-label="Dismiss">&#10005;</button>
+ *   </div>
+ * </div>
+ */
+
+.noct-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--noct-space-2);
+  min-width: 18rem;
+  max-width: 24rem;
+  padding: var(--noct-space-3);
+  padding-left: var(--noct-space-4);
+  background: var(--noct-surface);
+  border: var(--noct-border-hairline) solid var(--noct-info);
+  animation: noct-toast-in var(--noct-duration-base) var(--noct-ease-out);
+}
+
+.noct-toast::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--noct-border-rail);
+  background: var(--noct-info);
+}
+
+@keyframes noct-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--noct-space-4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.noct-toast__tag {
+  font-family: var(--noct-font-mono);
+  font-size: 12px;
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-info);
+}
+
+.noct-toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.noct-toast__title {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-semibold);
+  color: var(--noct-text);
+  margin-bottom: var(--noct-space-1);
+}
+
+.noct-toast__message {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-muted);
+}
+
+.noct-toast__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  background: transparent;
+  color: var(--noct-text-dim);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  cursor: pointer;
+  transition: color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-toast__dismiss:hover {
+  color: var(--noct-text);
+}
+
+.noct-toast__dismiss:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+
+/* ---- tones ---- */
+.noct-toast--info { border-color: var(--noct-info); }
+.noct-toast--info::before { background: var(--noct-info); }
+.noct-toast--info .noct-toast__tag { color: var(--noct-info); }
+
+.noct-toast--success { border-color: var(--noct-success); }
+.noct-toast--success::before { background: var(--noct-success); }
+.noct-toast--success .noct-toast__tag { color: var(--noct-success); }
+
+.noct-toast--warning { border-color: var(--noct-warning); }
+.noct-toast--warning::before { background: var(--noct-warning); }
+.noct-toast--warning .noct-toast__tag { color: var(--noct-warning); }
+
+.noct-toast--danger { border-color: var(--noct-danger); }
+.noct-toast--danger::before { background: var(--noct-danger); }
+.noct-toast--danger .noct-toast__tag { color: var(--noct-danger); }
+
+/* ---- stack ---- */
+.noct-toast-stack {
+  position: fixed;
+  z-index: var(--noct-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--noct-space-2);
+}
+
+.noct-toast-stack--bottom-right {
+  right: var(--noct-space-4);
+  bottom: var(--noct-space-4);
+}
+
+.noct-toast-stack--top-right {
+  right: var(--noct-space-4);
+  top: var(--noct-space-4);
+}

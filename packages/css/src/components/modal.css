@@ -1,0 +1,134 @@
+/**
+ * Modal
+ * Centered dialog on a dimmed scrim, clipped corners, mono uppercase header.
+ * <div class="noct-modal">
+ *   <div class="noct-modal__scrim"></div>
+ *   <div class="noct-modal__panel" role="dialog" aria-modal="true">
+ *     <div class="noct-modal__header"><span class="noct-modal__title">Uplink</span>
+ *       <button class="noct-modal__close" aria-label="Close">&#10005;</button></div>
+ *     <div class="noct-modal__body">…</div>
+ *     <div class="noct-modal__footer">…</div>
+ *   </div>
+ * </div>
+ */
+
+.noct-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--noct-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noct-modal__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--noct-overlay);
+}
+
+.noct-modal__panel {
+  position: relative;
+  width: calc(100% - 2 * var(--noct-space-4));
+  max-width: 32rem;
+  background: var(--noct-surface);
+  border: var(--noct-border-hairline) solid var(--noct-border);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner)) 0,
+    100% var(--noct-clip-corner),
+    100% 100%,
+    var(--noct-clip-corner) 100%,
+    0 calc(100% - var(--noct-clip-corner))
+  );
+  animation: noct-modal-in var(--noct-duration-base) var(--noct-ease-out);
+}
+
+.noct-modal__panel:focus {
+  outline: none;
+}
+
+.noct-modal__panel:focus-visible {
+  box-shadow: var(--noct-focus-ring);
+}
+
+@keyframes noct-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--noct-space-2));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.noct-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--noct-space-2);
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-modal__title {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-primary);
+}
+
+.noct-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  background: transparent;
+  color: var(--noct-text-dim);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  cursor: pointer;
+  transition: all var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-modal__close:hover {
+  color: var(--noct-primary);
+  background: var(--noct-elevated);
+}
+
+.noct-modal__close:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-modal__body {
+  padding: var(--noct-space-4);
+  font-family: var(--noct-font-sans);
+  font-size: var(--noct-text-base);
+  line-height: var(--noct-leading-normal);
+  color: var(--noct-text-muted);
+}
+
+.noct-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--noct-space-2);
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-top: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+/* ---- tones ---- */
+.noct-modal--danger .noct-modal__panel {
+  border-color: var(--noct-danger);
+}
+.noct-modal--danger .noct-modal__header {
+  border-bottom-color: var(--noct-danger);
+}
+.noct-modal--danger .noct-modal__title {
+  color: var(--noct-danger);
+}

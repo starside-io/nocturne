@@ -287,6 +287,188 @@
           <div class="noct-panel__body">A panel frames a major section with a glowing rail, a corner notch and a tinted wash.</div>
         </section>
 
+        <!-- radio + switch + slider -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Radio, switch &amp; slider</h3>
+        <div class="demo grid grid-2">
+          <div class="noct-radio-group" role="radiogroup" aria-label="District">
+            <label class="noct-radio">
+              <span class="noct-radio__ring"><input class="noct-radio__input" type="radio" name="sg-district" checked /><span class="noct-radio__dot" aria-hidden="true"></span></span>
+              Watson
+            </label>
+            <label class="noct-radio">
+              <span class="noct-radio__ring"><input class="noct-radio__input" type="radio" name="sg-district" /><span class="noct-radio__dot" aria-hidden="true"></span></span>
+              Westbrook
+            </label>
+            <label class="noct-radio">
+              <span class="noct-radio__ring"><input class="noct-radio__input" type="radio" name="sg-district" /><span class="noct-radio__dot" aria-hidden="true"></span></span>
+              Pacifica
+            </label>
+          </div>
+          <div style="display: grid; gap: var(--noct-space-4); align-content: start;">
+            <label class="noct-switch">
+              <span class="noct-switch__track"><input class="noct-switch__input" type="checkbox" role="switch" checked /><span class="noct-switch__thumb" aria-hidden="true"></span></span>
+              Encrypt uplink
+            </label>
+            <div class="noct-slider">
+              <div class="noct-slider__header"><span class="noct-slider__label">Signal gain</span><span class="noct-slider__value">62</span></div>
+              <input class="noct-slider__input" type="range" value="62" style="--noct-slider-fill: 62%" aria-label="Signal gain" />
+            </div>
+          </div>
+        </div>
+
+        <!-- combobox + menu -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Combobox &amp; dropdown menu</h3>
+        <div class="demo grid grid-2" style="align-items: start; min-height: 14rem;">
+          <div class="noct-combobox">
+            <input class="noct-combobox__input" role="combobox" aria-expanded="true" value="Wat" aria-label="District" />
+            <ul class="noct-combobox__list" role="listbox">
+              <li class="noct-combobox__option noct-combobox__option--active" role="option" aria-selected="true">Watson</li>
+              <li class="noct-combobox__option" role="option">Watson Docks</li>
+            </ul>
+          </div>
+          <div class="noct-menu">
+            <button class="noct-menu__trigger" aria-haspopup="menu" aria-expanded="true">Actions <span class="noct-menu__caret" aria-hidden="true">&#9662;</span></button>
+            <div class="noct-menu__list" role="menu">
+              <button class="noct-menu__item" role="menuitem">Ping uplink <span class="noct-menu__hint">Ctrl+P</span></button>
+              <button class="noct-menu__item" role="menuitem">Trace route</button>
+              <button class="noct-menu__item noct-menu__item--danger" role="menuitem">Flatline daemon</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- toasts + tooltip + spinner -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Toasts, tooltip &amp; spinner</h3>
+        <div class="grid grid-2">
+          <div style="display: grid; gap: var(--noct-space-2);">
+            <div class="noct-toast noct-toast--success" role="status">
+              <span class="noct-toast__tag">[OK]</span>
+              <div class="noct-toast__content"><div class="noct-toast__title">Uplink stable</div><div class="noct-toast__message">Handshake complete.</div></div>
+              <button class="noct-toast__dismiss" aria-label="Dismiss">&#10005;</button>
+            </div>
+            <div class="noct-toast noct-toast--danger" role="alert">
+              <span class="noct-toast__tag">[ERR]</span>
+              <div class="noct-toast__content"><div class="noct-toast__title">Trace detected</div><div class="noct-toast__message">Jack out now.</div></div>
+              <button class="noct-toast__dismiss" aria-label="Dismiss">&#10005;</button>
+            </div>
+          </div>
+          <div class="demo row" style="align-items: center;">
+            <span class="noct-tooltip">
+              <button class="noct-btn noct-btn--secondary">Scan</button>
+              <span class="noct-tooltip__bubble noct-tooltip__bubble--top" role="tooltip">Ping the subnet</span>
+            </span>
+            <span class="noct-spinner noct-spinner--md" role="status" aria-label="Loading"></span>
+            <span class="noct-spinner noct-spinner--lg noct-spinner--cyan" role="status" aria-label="Loading"></span>
+          </div>
+        </div>
+
+        <!-- table -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Table</h3>
+        <table class="noct-table noct-table--striped">
+          <thead>
+            <tr><th>Gig</th><th>Fixer</th><th>District</th><th class="noct-table__cell--num">Payout</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The Pickup</td><td>Dex</td><td>Watson</td><td class="noct-table__cell--num">12,000</td></tr>
+            <tr><td>Ghost Town</td><td>Rogue</td><td>Badlands</td><td class="noct-table__cell--num">28,500</td></tr>
+            <tr><td>Riders on the Storm</td><td>Panam</td><td>Badlands</td><td class="noct-table__cell--num">17,250</td></tr>
+          </tbody>
+        </table>
+
+        <!-- tags + avatars -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Tags &amp; avatars</h3>
+        <div class="demo row" style="align-items: center;">
+          <span class="noct-tag">default</span>
+          <span class="noct-tag noct-tag--primary">samurai<button class="noct-tag__remove" aria-label="Remove">&#10005;</button></span>
+          <span class="noct-tag noct-tag--cyan">netrunner<button class="noct-tag__remove" aria-label="Remove">&#10005;</button></span>
+          <span class="noct-tag noct-tag--violet">beta</span>
+          <span class="noct-tag noct-tag--danger">hostile</span>
+          <span class="noct-avatar noct-avatar--sm">JS</span>
+          <span class="noct-avatar noct-avatar--md noct-avatar--primary">VS</span>
+          <span class="noct-avatar noct-avatar--lg noct-avatar--cyan">AC</span>
+        </div>
+
+        <!-- code block -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Code block</h3>
+        <div class="noct-code">
+          <div class="noct-code__header">
+            <span class="noct-code__title">daemon.ts</span>
+            <span class="noct-code__lang">[TS]</span>
+            <button class="noct-code__copy">Copy</button>
+          </div>
+          <div class="noct-code__body"><pre class="noct-code__pre">const uplink = await net.connect("watson-3");
+uplink.inject(daemon);</pre></div>
+        </div>
+
+        <!-- breadcrumbs + stepper -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Breadcrumbs &amp; stepper</h3>
+        <div class="demo" style="display: grid; gap: var(--noct-space-6);">
+          <nav class="noct-breadcrumbs" aria-label="Breadcrumb">
+            <ol class="noct-breadcrumbs__list">
+              <li class="noct-breadcrumbs__item"><a class="noct-breadcrumbs__link" href="#">Night City</a></li>
+              <li class="noct-breadcrumbs__item"><span class="noct-breadcrumbs__sep" aria-hidden="true">//</span><a class="noct-breadcrumbs__link" href="#">Watson</a></li>
+              <li class="noct-breadcrumbs__item"><span class="noct-breadcrumbs__sep" aria-hidden="true">//</span><span class="noct-breadcrumbs__current" aria-current="page">Gigs</span></li>
+            </ol>
+          </nav>
+          <ol class="noct-stepper" aria-label="Progress">
+            <li class="noct-stepper__step noct-stepper__step--done"><span class="noct-stepper__marker" aria-hidden="true">✓</span><span class="noct-stepper__label">Brief</span><span class="noct-stepper__connector noct-stepper__connector--done" aria-hidden="true"></span></li>
+            <li class="noct-stepper__step noct-stepper__step--active" aria-current="step"><span class="noct-stepper__marker" aria-hidden="true">2</span><span class="noct-stepper__label">Infiltrate</span><span class="noct-stepper__connector" aria-hidden="true"></span></li>
+            <li class="noct-stepper__step"><span class="noct-stepper__marker" aria-hidden="true">3</span><span class="noct-stepper__label">Extract</span></li>
+          </ol>
+        </div>
+
+        <!-- accordion + empty state -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Accordion &amp; empty state</h3>
+        <div class="grid grid-2">
+          <div class="noct-accordion">
+            <div class="noct-accordion__item noct-accordion__item--open">
+              <button class="noct-accordion__trigger" aria-expanded="true"><span>Uplink</span><span class="noct-accordion__caret" aria-hidden="true">▸</span></button>
+              <div class="noct-accordion__panel" role="region">Signal locked. Throughput nominal.</div>
+            </div>
+            <div class="noct-accordion__item">
+              <button class="noct-accordion__trigger" aria-expanded="false"><span>ICE report</span><span class="noct-accordion__caret" aria-hidden="true">▸</span></button>
+              <div class="noct-accordion__panel" role="region">Black ICE detected on subnet 3. Trace risk: high.</div>
+            </div>
+            <div class="noct-accordion__item">
+              <button class="noct-accordion__trigger" aria-expanded="false"><span>Danger zone</span><span class="noct-accordion__caret" aria-hidden="true">▸</span></button>
+              <div class="noct-accordion__panel" role="region">Irreversible operations. Proceed with care, choom.</div>
+            </div>
+          </div>
+          <div class="noct-empty">
+            <div class="noct-empty__icon">//</div>
+            <div class="noct-empty__title">No gigs found</div>
+            <div class="noct-empty__desc">Check back after the next data drop.</div>
+            <div class="noct-empty__action"><button class="noct-btn noct-btn--primary noct-btn--sm">Refresh feed</button></div>
+          </div>
+        </div>
+
+        <!-- sidebar -->
+        <h3 class="noct-label" style="margin: var(--noct-space-8) 0 var(--noct-space-3);">Sidebar</h3>
+        <div style="display: flex; height: 20rem; border: 1px solid var(--noct-border);">
+          <aside class="noct-sidebar">
+            <div class="noct-sidebar__header"><span class="noct-label">Nocturne</span></div>
+            <nav class="noct-sidebar__nav" aria-label="Sidebar">
+              <div class="noct-sidebar__section">
+                <div class="noct-sidebar__section-label">Operations</div>
+                <a class="noct-sidebar__item noct-sidebar__item--active" aria-current="page" href="#">Gigs</a>
+                <a class="noct-sidebar__item" href="#">Contracts</a>
+                <a class="noct-sidebar__item" href="#">Fixers</a>
+              </div>
+              <div class="noct-sidebar__section">
+                <div class="noct-sidebar__section-label">Net</div>
+                <a class="noct-sidebar__item" href="#">Daemons</a>
+                <a class="noct-sidebar__item" href="#">Uplinks <span class="noct-sidebar__badge">3</span></a>
+              </div>
+            </nav>
+            <div class="noct-sidebar__footer"><span class="noct-label">v0.1</span></div>
+          </aside>
+          <div style="flex: 1; padding: var(--noct-space-6); color: var(--noct-text-dim); font-family: var(--noct-font-mono); font-size: var(--noct-text-sm);">Content area.</div>
+        </div>
+
+        <p style="margin-top: var(--noct-space-8); font-family: var(--noct-font-mono); font-size: var(--noct-text-sm); color: var(--noct-text-dim);">
+          Modal, Drawer and CommandPalette are interactive overlays: see them live in
+          <a href="./storybook/">Storybook</a>.
+        </p>
+
         <div class="noct-divider-labelled" style="margin-top: var(--noct-space-10);"><span>end of feed</span></div>
       </section>
     </main>
@@ -313,6 +495,30 @@
             tab.setAttribute("aria-selected", "true");
             if (panel) panel.textContent = bodies[i] ?? "";
           });
+        });
+      });
+
+      // Live fill for the range slider demo, mirrors what the React Slider does on change.
+      document.querySelectorAll(".noct-slider__input").forEach((input) => {
+        const valueEl = input.closest(".noct-slider")?.querySelector(".noct-slider__value");
+        const sync = () => {
+          const min = Number(input.min || 0);
+          const max = Number(input.max || 100);
+          const pct = ((Number(input.value) - min) / (max - min)) * 100;
+          input.style.setProperty("--noct-slider-fill", `${pct}%`);
+          if (valueEl) valueEl.textContent = input.value;
+        };
+        input.addEventListener("input", sync);
+        sync();
+      });
+
+      // Accordion toggle for the static demo.
+      document.querySelectorAll(".noct-accordion__trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".noct-accordion__item");
+          const open = trigger.getAttribute("aria-expanded") === "true";
+          trigger.setAttribute("aria-expanded", String(!open));
+          item?.classList.toggle("noct-accordion__item--open", !open);
         });
       });
     </script>

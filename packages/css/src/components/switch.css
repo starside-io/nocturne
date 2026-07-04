@@ -1,0 +1,82 @@
+/**
+ * Switch
+ * Toggle built on a native checkbox with role="switch". The square thumb
+ * slides right and lights up yellow when on.
+ * <label class="noct-switch">
+ *   <span class="noct-switch__track">
+ *     <input class="noct-switch__input" type="checkbox" role="switch" />
+ *     <span class="noct-switch__thumb" aria-hidden="true"></span>
+ *   </span>
+ *   Encrypt uplink
+ * </label>
+ */
+
+.noct-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  color: var(--noct-text-muted);
+}
+.noct-switch:hover {
+  color: var(--noct-text);
+}
+
+.noct-switch__track {
+  position: relative;
+  display: inline-block;
+  width: 2.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  background: var(--noct-surface);
+  transition: border-color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-switch:hover .noct-switch__track {
+  border-color: var(--noct-primary);
+}
+
+.noct-switch__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.noct-switch__input:disabled {
+  cursor: not-allowed;
+}
+
+.noct-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 0.1875rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--noct-ink-400);
+  transform: translateY(-50%);
+  transition: transform var(--noct-duration-base) var(--noct-ease-standard),
+    background var(--noct-duration-base) var(--noct-ease-standard),
+    box-shadow var(--noct-duration-base) var(--noct-ease-standard);
+}
+
+.noct-switch__input:checked ~ .noct-switch__thumb {
+  transform: translate(0.875rem, -50%);
+  background: var(--noct-primary);
+  box-shadow: var(--noct-glow-primary);
+}
+.noct-switch:has(.noct-switch__input:checked) .noct-switch__track {
+  border-color: var(--noct-primary);
+}
+
+.noct-switch:has(.noct-switch__input:focus-visible) .noct-switch__track {
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-switch:has(.noct-switch__input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

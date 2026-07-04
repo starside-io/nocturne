@@ -1,0 +1,48 @@
+/**
+ * Spinner
+ * Indeterminate loader: a clipped square with one bright edge, rotating.
+ * <span class="noct-spinner noct-spinner--md" role="status" aria-label="Loading"></span>
+ */
+
+.noct-spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--noct-border);
+  border-top-color: var(--noct-primary);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--noct-clip-corner-sm)) 0,
+    100% var(--noct-clip-corner-sm),
+    100% 100%,
+    var(--noct-clip-corner-sm) 100%,
+    0 calc(100% - var(--noct-clip-corner-sm))
+  );
+  /* Literal duration on purpose: duration tokens collapse to 0ms under
+     reduced motion, which would spin this infinitely fast. */
+  animation: noct-spin 0.8s linear infinite;
+}
+
+/* ---- sizes ---- */
+.noct-spinner--sm { width: 0.875rem; height: 0.875rem; }
+.noct-spinner--md { width: 1.25rem; height: 1.25rem; }
+.noct-spinner--lg { width: 2rem; height: 2rem; }
+
+/* ---- tones ---- */
+.noct-spinner--primary { border-top-color: var(--noct-primary); }
+.noct-spinner--cyan { border-top-color: var(--noct-info); }
+
+@keyframes noct-spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes noct-spinner-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noct-spinner {
+    animation: noct-spinner-pulse 2s ease-in-out infinite;
+  }
+}

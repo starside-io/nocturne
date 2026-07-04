@@ -1,0 +1,58 @@
+/**
+ * Breadcrumbs
+ * Mono uppercase trail with dim separators; the current page glows primary.
+ * <nav class="noct-breadcrumbs" aria-label="Breadcrumb">
+ *   <ol class="noct-breadcrumbs__list">
+ *     <li class="noct-breadcrumbs__item"><a class="noct-breadcrumbs__link" href="/">Home</a></li>
+ *     <li class="noct-breadcrumbs__item"><span class="noct-breadcrumbs__sep" aria-hidden="true">//</span>
+ *       <span class="noct-breadcrumbs__current" aria-current="page">Gigs</span></li>
+ *   </ol>
+ * </nav>
+ */
+
+.noct-breadcrumbs {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-wider);
+}
+
+.noct-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--noct-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noct-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--noct-space-2);
+}
+
+.noct-breadcrumbs__link {
+  color: var(--noct-text-dim);
+  text-decoration: none;
+  transition: color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+.noct-breadcrumbs__link:hover {
+  color: var(--noct-primary);
+}
+.noct-breadcrumbs__link:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-breadcrumbs__current,
+.noct-breadcrumbs__item [aria-current="page"] {
+  color: var(--noct-primary);
+  font-weight: var(--noct-weight-semibold);
+}
+
+.noct-breadcrumbs__sep {
+  color: var(--noct-text-dim);
+  user-select: none;
+}

@@ -1,0 +1,63 @@
+/**
+ * Tooltip
+ * CSS-only mono bubble revealed on hover or focus-within, no JS positioning.
+ * <span class="noct-tooltip">
+ *   <button class="noct-btn">Scan</button>
+ *   <span class="noct-tooltip__bubble noct-tooltip__bubble--top" role="tooltip">Ping the subnet</span>
+ * </span>
+ */
+
+.noct-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.noct-tooltip__bubble {
+  position: absolute;
+  z-index: var(--noct-z-raised);
+  padding: var(--noct-space-1) var(--noct-space-2);
+  background: var(--noct-elevated);
+  border: var(--noct-border-hairline) solid var(--noct-border-strong);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  letter-spacing: var(--noct-tracking-wide);
+  color: var(--noct-text);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--noct-duration-fast) var(--noct-ease-standard),
+    visibility var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-tooltip:hover .noct-tooltip__bubble,
+.noct-tooltip:has(:focus-visible) .noct-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---- sides ---- */
+.noct-tooltip__bubble--top {
+  bottom: calc(100% + var(--noct-space-2));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.noct-tooltip__bubble--bottom {
+  top: calc(100% + var(--noct-space-2));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.noct-tooltip__bubble--left {
+  right: calc(100% + var(--noct-space-2));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.noct-tooltip__bubble--right {
+  left: calc(100% + var(--noct-space-2));
+  top: 50%;
+  transform: translateY(-50%);
+}

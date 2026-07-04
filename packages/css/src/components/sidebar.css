@@ -1,0 +1,114 @@
+/**
+ * Sidebar
+ * Vertical nav rail: surface column, mono section labels, glowing rail on the active item.
+ * <aside class="noct-sidebar">
+ *   <div class="noct-sidebar__header">…brand…</div>
+ *   <nav class="noct-sidebar__nav" aria-label="Sidebar">
+ *     <div class="noct-sidebar__section">
+ *       <div class="noct-sidebar__section-label">Operations</div>
+ *       <a class="noct-sidebar__item noct-sidebar__item--active" aria-current="page" href="#">Gigs</a>
+ *       <a class="noct-sidebar__item" href="#">Contracts <span class="noct-sidebar__badge">3</span></a>
+ *     </div>
+ *   </nav>
+ *   <div class="noct-sidebar__footer">…</div>
+ * </aside>
+ */
+
+.noct-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 15rem;
+  height: 100%;
+  background: var(--noct-surface);
+  border-right: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-sidebar__header {
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-bottom: var(--noct-border-hairline) solid var(--noct-border);
+}
+
+.noct-sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--noct-space-2);
+}
+
+.noct-sidebar__section {
+  margin-bottom: var(--noct-space-3);
+}
+.noct-sidebar__section:last-child {
+  margin-bottom: 0;
+}
+
+.noct-sidebar__section-label {
+  padding: var(--noct-space-2) var(--noct-space-3) var(--noct-space-1);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  font-weight: var(--noct-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--noct-tracking-widest);
+  color: var(--noct-text-dim);
+}
+
+.noct-sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--noct-space-2);
+  width: 100%;
+  padding: var(--noct-space-2) var(--noct-space-3);
+  border: none;
+  background: transparent;
+  color: var(--noct-text-muted);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-sm);
+  letter-spacing: var(--noct-tracking-wide);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--noct-duration-fast) var(--noct-ease-standard),
+    color var(--noct-duration-fast) var(--noct-ease-standard);
+}
+
+.noct-sidebar__item:hover {
+  color: var(--noct-text);
+  background: var(--noct-elevated);
+}
+
+.noct-sidebar__item:focus-visible {
+  outline: none;
+  box-shadow: var(--noct-focus-ring);
+}
+
+.noct-sidebar__item--active,
+.noct-sidebar__item[aria-current="page"] {
+  color: var(--noct-primary);
+  background: var(--noct-elevated);
+}
+.noct-sidebar__item--active::before,
+.noct-sidebar__item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--noct-border-rail);
+  background: var(--noct-primary);
+  box-shadow: var(--noct-glow-primary-soft);
+}
+
+.noct-sidebar__badge {
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  color: var(--noct-text-dim);
+}
+
+.noct-sidebar__footer {
+  padding: var(--noct-space-3) var(--noct-space-4);
+  border-top: var(--noct-border-hairline) solid var(--noct-border);
+  font-family: var(--noct-font-mono);
+  font-size: var(--noct-text-xs);
+  color: var(--noct-text-dim);
+}
