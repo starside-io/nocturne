@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Stepper } from "@nocturne/react";
+import { Stepper } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Stepper" };
 export default meta;

@@ -27,9 +27,9 @@
     "build-storybook": "storybook build"
   },
   "devDependencies": {
-    "@nocturne/tokens": "workspace:*",
-    "@nocturne/css": "workspace:*",
-    "@nocturne/react": "workspace:*",
+    "nocturne-tokens": "workspace:*",
+    "nocturne-css": "workspace:*",
+    "nocturne-react": "workspace:*",
     "@storybook/react": "8.6.18",
     "@storybook/react-vite": "8.6.18",
     "@storybook/addon-essentials": "8.6.18",

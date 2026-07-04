@@ -1,7 +1,7 @@
 {
-  "name": "@nocturne/react",
+  "name": "nocturne-react",
   "version": "0.1.0",
-  "description": "React components for the Nocturne design system. Thin, typed wrappers over the framework-agnostic @nocturne/css classes.",
+  "description": "React components for the Nocturne design system. Thin, typed wrappers over the framework-agnostic nocturne-css classes.",
   "keywords": ["react", "design-system", "components", "cyberpunk", "nocturne", "ui"],
   "license": "Apache-2.0",
   "author": "Mederic Burlet",
@@ -31,7 +31,7 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@nocturne/css": "workspace:*"
+    "nocturne-css": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

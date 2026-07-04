@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button } from "@nocturne/react";
+import { Button } from "nocturne-react";
 
 const meta: Meta<typeof Button> = {
   title: "Components/Button",

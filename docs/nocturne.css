@@ -6,7 +6,7 @@
 /**
  * Nocturne Design Tokens
  * Framework-agnostic CSS custom properties. Import this once at the root of any
- * app (or use @nocturne/css which bundles it). Everything else references
+ * app (or use nocturne-css which bundles it). Everything else references
  * these variables, never a raw hex value.
  *
  * Generated from tokens.json. Prefix: --noct-

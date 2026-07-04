@@ -1,11 +1,11 @@
 /**
- * @nocturne/react - React bindings for the Nocturne design system.
+ * nocturne-react - React bindings for the Nocturne design system.
  *
- * These are thin wrappers over the framework-agnostic @nocturne/css classes.
+ * These are thin wrappers over the framework-agnostic nocturne-css classes.
  * Import the styles once at your app root:
  *
- *   import "@nocturne/css";
- *   import { Button, Card } from "@nocturne/react";
+ *   import "nocturne-css";
+ *   import { Button, Card } from "nocturne-react";
  */
 
 export { cn } from "./cn";

@@ -1,5 +1,5 @@
 {
-  "name": "@nocturne/tokens",
+  "name": "nocturne-tokens",
   "version": "0.1.0",
   "description": "Design tokens for the Nocturne design system: colors, typography, spacing, radii, shadows and motion as CSS variables, SCSS, JSON and typed JS.",
   "keywords": ["design-tokens", "design-system", "cyberpunk", "css-variables", "nocturne"],

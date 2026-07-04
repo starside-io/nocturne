@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Slider } from "@nocturne/react";
+import { Slider } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Slider" };
 export default meta;

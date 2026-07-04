@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Tag } from "@nocturne/react";
+import { Tag } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Tag" };
 export default meta;

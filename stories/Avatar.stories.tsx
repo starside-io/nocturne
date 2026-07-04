@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Avatar } from "@nocturne/react";
+import { Avatar } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Avatar" };
 export default meta;

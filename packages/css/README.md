@@ -1,4 +1,4 @@
-# @nocturne/css
+# nocturne-css
 
 Framework-agnostic, class-based CSS for the
 [Nocturne design system](https://github.com/starside-io/nocturne). Works in
@@ -7,13 +7,13 @@ plain HTML, Vue, Svelte, Astro, anything. No build step, no JavaScript.
 ## Install
 
 ```bash
-pnpm add @nocturne/css
+pnpm add nocturne-css
 ```
 
 Or straight from a CDN:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@nocturne/css/dist/nocturne.css" />
+<link rel="stylesheet" href="https://unpkg.com/nocturne-css/dist/nocturne.css" />
 ```
 
 ## Use
@@ -31,7 +31,7 @@ Add `noct-root` to your body (or `noct` to `<html>`) and use the classes:
 </body>
 ```
 
-The bundle includes `@nocturne/tokens` (the CSS variables), so this is the only file
+The bundle includes `nocturne-tokens` (the CSS variables), so this is the only file
 you need. To cherry-pick, import individual component files from `./src/components/`.
 
 ## Naming

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Modal, Button } from "@nocturne/react";
+import { Modal, Button } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Modal" };
 export default meta;

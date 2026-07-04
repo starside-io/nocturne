@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Sidebar } from "@nocturne/react";
+import { Sidebar } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Sidebar" };
 export default meta;

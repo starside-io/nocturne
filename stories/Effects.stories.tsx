@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { space, radius } from "@nocturne/tokens";
+import { space, radius } from "nocturne-tokens";
 
 const meta: Meta = { title: "Foundations/Space & Effects", parameters: { layout: "padded" } };
 export default meta;

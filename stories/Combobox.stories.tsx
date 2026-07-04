@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Combobox } from "@nocturne/react";
+import { Combobox } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Combobox" };
 export default meta;

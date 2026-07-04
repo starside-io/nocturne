@@ -1,5 +1,5 @@
 {
-  "name": "@nocturne/css",
+  "name": "nocturne-css",
   "version": "0.1.0",
   "description": "Framework-agnostic CSS for the Nocturne design system. Class-based components (button, card, panel, alert, forms and more) that work in any HTML, no build step required.",
   "keywords": ["css", "design-system", "cyberpunk", "components", "framework-agnostic", "nocturne"],
@@ -21,7 +21,7 @@
   "files": ["dist", "src"],
   "sideEffects": ["*.css"],
   "dependencies": {
-    "@nocturne/tokens": "workspace:*"
+    "nocturne-tokens": "workspace:*"
   },
   "scripts": {
     "build": "node ./scripts/bundle.mjs",

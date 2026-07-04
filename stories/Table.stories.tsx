@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Table, TableColumn } from "@nocturne/react";
+import { Table, TableColumn } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Table" };
 export default meta;

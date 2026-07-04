@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Card, Badge, Button } from "@nocturne/react";
+import { Card, Badge, Button } from "nocturne-react";
 
 const meta: Meta<typeof Card> = {
   title: "Components/Card",

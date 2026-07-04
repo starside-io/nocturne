@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Field, Input, Textarea, Select, Checkbox } from "@nocturne/react";
+import { Field, Input, Textarea, Select, Checkbox } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Forms" };
 export default meta;

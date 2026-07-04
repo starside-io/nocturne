@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { EmptyState, Button } from "@nocturne/react";
+import { EmptyState, Button } from "nocturne-react";
 
 const meta: Meta = { title: "Components/EmptyState" };
 export default meta;

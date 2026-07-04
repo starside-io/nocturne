@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react";
-import { Tooltip, Button } from "@nocturne/react";
+import { Tooltip, Button } from "nocturne-react";
 
 const meta: Meta = { title: "Components/Tooltip" };
 export default meta;
